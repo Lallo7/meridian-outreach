@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><!--uwt-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{businessName}}: modern Indian dining</title>
+<meta name="description" content="A modern Indian restaurant. Seasonal tasting menu, private dining and reservations.">
+<meta name="theme-color" content="#2a0f14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- MERIDIAN_CONCEPT_BANNER -->
+  {{{conceptBanner}}}
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap nav"><a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c3 5 3 9 0 13-3-4-3-8 0-13zM16 16c5-2 9-1 12 3-5 2-9 1-12-3zM16 16c-5-2-9-1-12 3 5 2 9 1 12-3zM16 16v13" fill="none" stroke="#d9a441" stroke-width="1.8" stroke-linejoin="round"/></svg><span>{{businessName}}</span></a><nav class="menu" aria-label="Main"><a href="#menu">Menu</a><a href="#tasting">Tasting</a><a href="#chef">Chef</a><a href="#reserve">Visit</a></nav><div class="nav-cta"><a class="btn btn-primary btn-sm" href="#reserve">Book a table</a></div><button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button></div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<svg class="orn" viewBox="0 0 120 20" aria-hidden="true"><path d="M0 10h48M72 10h48" stroke="currentColor"/><path d="M60 2l6 8-6 8-6-8z" fill="none" stroke="currentColor"/></svg>
+<p class="eyebrow" style="justify-content:center;display:flex">Modern Indian dining since 2019</p>
+<h1>Spice, <i>slowly</i><br>told.</h1>
+<p class="lead">A seasonal menu built on regional recipes, cooked over charcoal and served with the kind of care your grandmother would approve of.</p>
+<div class="row"><a class="btn btn-primary" href="#reserve">Book a table</a><a class="btn btn-ghost" href="#menu">See the menu</a></div>
+<div class="info"><span><b>Dinner</b>Tue to Sun, 5:30 to 10pm</span><span><b>Address</b>{{address}}</span><span><b>Phone</b>{{phoneDisplay}}</span></div>
+</div></section>
+
+<section id="menu" style="background:var(--surface)"><div class="wrap"><div class="sh center"><p class="eyebrow">The menu</p><h2>From the charcoal and the copper pot</h2><p class="muted">Sample dishes and prices. V vegetarian, VG vegan, GF gluten free.</p></div>
+<div class="menu-tabs" data-tabs="#menu" role="tablist"><button role="tab" type="button" data-tab="s" aria-selected="true">Starters</button><button role="tab" type="button" data-tab="m" aria-selected="false">Mains</button><button role="tab" type="button" data-tab="d" aria-selected="false">Desserts</button><button role="tab" type="button" data-tab="x" aria-selected="false">Drinks</button></div>
+<div class="dishes" data-panel="s"><div class="dish"><h3>Charred corn chaat<em>V</em></h3><span class="p">$12</span><p>Sweet corn, lime, tamarind, sev and green chutney.</p></div><div class="dish"><h3>Tandoori prawns<em>GF</em></h3><span class="p">$18</span><p>Kashmiri chili, ajwain, burnt garlic butter.</p></div><div class="dish"><h3>Beetroot tikki<em>VG</em></h3><span class="p">$11</span><p>Spiced beet patties, coconut yogurt, pickled onion.</p></div><div class="dish"><h3>Lamb seekh kebab</h3><span class="p">$16</span><p>Hand-minced lamb, mint, charcoal smoke.</p></div></div>
+<div class="dishes" data-panel="m" hidden><div class="dish"><h3>Butter chicken<em>GF</em></h3><span class="p">$26</span><p>Our slow tomato makhani, fenugreek, cream.</p></div><div class="dish"><h3>Malabar fish curry</h3><span class="p">$29</span><p>Coconut, kokum, curry leaf, steamed rice.</p></div><div class="dish"><h3>Paneer pasanda<em>V</em></h3><span class="p">$22</span><p>Cashew and saffron sauce, house paneer.</p></div><div class="dish"><h3>Goat biryani</h3><span class="p">$31</span><p>Sealed and slow baked, served for two.</p></div></div>
+<div class="dishes" data-panel="d" hidden><div class="dish"><h3>{{businessName}} kulfi<em>GF</em></h3><span class="p">$10</span><p>Pistachio, rose, crushed almond.</p></div><div class="dish"><h3>Gulab jamun</h3><span class="p">$9</span><p>Warm, with cardamom syrup and ice cream.</p></div></div>
+<div class="dishes" data-panel="x" hidden><div class="dish"><h3>Mango lassi</h3><span class="p">$7</span><p>Alphonso mango, yogurt, cardamom.</p></div><div class="dish"><h3>Masala chai</h3><span class="p">$5</span><p>Brewed slowly with fresh ginger.</p></div><div class="dish"><h3>House wine pairing</h3><span class="p">$45</span><p>Four glasses chosen for the tasting menu.</p></div></div>
+</div></section>
+
+<section id="chef"><div class="wrap chef"><div class="chefart rv" aria-hidden="true"><div><svg viewBox="0 0 200 200" width="78%"><circle cx="100" cy="104" r="78" fill="#3d1419" stroke="#d9a441" stroke-opacity=".45"/><circle cx="100" cy="104" r="56" fill="#f7ecd9" opacity=".08"/><path d="M62 112c10-22 66-22 76 0-8 18-68 18-76 0z" fill="#b5452f" opacity=".85"/><circle cx="86" cy="104" r="5" fill="#d9a441"/><circle cx="104" cy="99" r="4" fill="#f7ecd9" opacity=".8"/><circle cx="117" cy="108" r="5" fill="#d9a441"/><path d="M100 60c4 8 4 14 0 20-4-6-4-12 0-20z" fill="#7a9a4a"/><path d="M34 40l18 18M166 40l-18 18" stroke="#d9a441" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg></div></div>
+<div class="rv d1"><p class="eyebrow">The chef</p><h2>Cooking the food I grew up with, my way.</h2><p>Tell your chef's story here: where they learned, what they cook and why. Keep it personal and short. Guests love knowing who is in the kitchen.</p><p class="muted">Replace the drawing with a real photo of your chef or a signature dish.</p><p class="sig">Your Chef's Name</p></div></div></section>
+
+<section id="tasting" style="padding-top:0"><div class="wrap"><div class="tasting rv"><p class="eyebrow" style="justify-content:center;display:flex">Tasting menu</p><h2>Seven courses</h2><p class="muted">Served to the whole table. Vegetarian version available.</p>
+<ol><li>Pani puri, three ways<small>tamarind, mint, mango</small></li><li>Smoked crab rasam<small>curry leaf, pepper</small></li><li>Tandoori cauliflower<small>almond, raisin</small></li><li>Lamb chop<small>fennel, apricot</small></li><li>{{businessName}} kulfi<small>pistachio, rose</small></li></ol><p style="font:600 1.6rem var(--display);color:var(--brand);margin:0">$85 per guest</p></div></div></section>
+
+<section id="reserve" style="background:var(--surface)"><div class="wrap res"><div><p class="eyebrow">Visit</p><h2>Book a table</h2><p class="muted">For groups of 7 or more, or private dining for up to 24, please call us.</p>
+<div class="hours"><div><span>Tuesday to Thursday</span><b>5:30 to 10pm</b></div><div><span>Friday and Saturday</span><b>5:30 to 11pm</b></div><div><span>Sunday</span><b>5 to 9pm</b></div><div><span>Monday</span><b>Closed</b></div></div>
+<p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> {{address}}</p><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/></svg> <a href="tel:{{phoneHref}}">{{phoneDisplay}}</a></p></div>
+<form class="card" data-demo><div class="grid g2" style="--gap:14px"><div class="field"><label for="rn">Name</label><input id="rn" name="name" class="input" required></div><div class="field"><label for="rp">Phone</label><input id="rp" name="phone" class="input" type="tel" required></div>
+<div class="field"><label for="rd">Date</label><input id="rd" name="date" class="input" type="date" required></div><div class="field"><label for="rt">Time</label><select id="rt" name="time" class="input"><option>5:30pm</option><option>6:30pm</option><option>7:30pm</option><option>8:30pm</option></select></div></div>
+<div class="field"><label for="rg">Guests</label><select id="rg" name="guests" class="input"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option></select></div>
+<div class="field"><label for="rx">Anything we should know?</label><textarea id="rx" name="anything_we_should_know" class="input" placeholder="Allergies, celebrations, seating"></textarea></div><button class="btn btn-primary" style="width:100%">Request a table</button>
+<p class="done" data-done hidden tabindex="-1">Thank you. This demo form does not send: connect it to your booking system or a form service.</p></form></div></section>
+
+  <!-- MERIDIAN_REAL_BUSINESS_DATA -->
+  {{{realBusinessSection}}}
+  </main>
+<footer class="ftr"><div class="wrap"><div class="ftr-top"><div><a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c3 5 3 9 0 13-3-4-3-8 0-13zM16 16c5-2 9-1 12 3-5 2-9 1-12-3zM16 16c-5-2-9-1-12 3 5 2 9 1 12-3zM16 16v13" fill="none" stroke="#d9a441" stroke-width="1.8" stroke-linejoin="round"/></svg><span>{{businessName}}</span></a><p style="margin-top:16px;max-width:30em">Modern Indian dining. {{address}}. Replace these details with your own.</p></div><div><h2 class="fth">Visit</h2><ul><li><a href="#reserve">Book a table</a></li><li><a href="#reserve">Private dining</a></li><li><a href="#">Gift cards</a></li></ul></div><div><h2 class="fth">Menu</h2><ul><li><a href="#menu">A la carte</a></li><li><a href="#tasting">Tasting menu</a></li><li><a href="#menu">Drinks</a></li></ul></div><div><h2 class="fth">Follow</h2><ul><li><a href="#">Instagram</a></li><li><a href="#">Newsletter</a></li></ul></div></div><div class="ftr-bot"><span>&copy; <span data-year>2026</span> {{businessName}}. </span><!-- Credit: you may remove this line. A link back is appreciated, never required. --><span class="credit">Template by <a href="https://ultimatewebtemplates.com/templates/saffron-ultimate">Ultimate Web Templates</a></span></div></div></footer>
+<script src="script.js" defer></script>
+</body>
+</html>

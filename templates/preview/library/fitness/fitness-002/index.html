@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><!--uwt-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{businessName}}: strength and conditioning</title>
+<meta name="description" content="Small group training in Your Town.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- MERIDIAN_CONCEPT_BANNER -->
+  {{{conceptBanner}}}
+<header class="wrap nav"><a class="brand" href="#">STUDIO<span style="background:var(--brand);padding:0 6px;margin-left:4px">FIT</span></a><nav class="links"><a href="#classes">Classes</a><a href="#plans">Membership</a><a href="#coaches">Coaches</a><a class="btn" href="#trial">Free class</a></nav></header>
+<section class="hero"><div class="stripes" aria-hidden="true"></div><div class="wrap"><span class="offer" id="trial">First class free</span><h1>Get <span>strong.</span><br>Stay strong.</h1><p style="max-width:30em;font-size:1.2rem">Small group strength training for real people. Coached, friendly and never more than 12 per class.</p><a class="btn" href="#classes">See the timetable</a></div></section>
+<section id="classes"><div class="wrap"><h2 style="font-size:2.6rem">Timetable</h2><div class="tabs" role="tablist"><button class="on" data-day="mon">Mon</button><button data-day="tue">Tue</button><button data-day="wed">Wed</button><button data-day="sat">Sat</button></div>
+<div class="tt on" data-tt="mon"><div class="cls"><b>6:00</b><div>Strength basics <span class="tag">All levels</span></div><a class="btn" href="#">Book</a></div><div class="cls"><b>12:15</b><div>Lunch express (30 min)</div><a class="btn" href="#">Book</a></div><div class="cls"><b>18:30</b><div>Conditioning <span class="tag">Sweaty</span></div><a class="btn" href="#">Book</a></div></div>
+<div class="tt" data-tt="tue"><div class="cls"><b>7:00</b><div>Mobility and core</div><a class="btn" href="#">Book</a></div><div class="cls"><b>19:00</b><div>Barbell club</div><a class="btn" href="#">Book</a></div></div>
+<div class="tt" data-tt="wed"><div class="cls"><b>6:00</b><div>Strength basics</div><a class="btn" href="#">Book</a></div><div class="cls"><b>18:30</b><div>Kettlebells</div><a class="btn" href="#">Book</a></div></div>
+<div class="tt" data-tt="sat"><div class="cls"><b>9:00</b><div>Community workout <span class="tag">Bring a friend</span></div><a class="btn" href="#">Book</a></div></div></div></section>
+<section id="plans" style="background:#f6f6f6"><div class="wrap"><h2 style="font-size:2.6rem">Membership</h2><div class="plans"><div class="plan"><h3>Drop in</h3><p class="p">$00</p><p>One class, any time.</p></div><div class="plan hot"><h3>Unlimited</h3><p class="p">$000<small style="font-size:1rem">/mo</small></p><p>Every class, no contract.</p><a class="btn" href="#">Start free</a></div><div class="plan"><h3>10 pack</h3><p class="p">$000</p><p>Use within 3 months.</p></div></div><p><small>Sample prices. Replace with yours.</small></p></div></section>
+<section id="coaches"><div class="wrap"><h2 style="font-size:2.6rem">Coaches</h2><div class="coaches"><div class="coach"><div class="ph">A</div><h3>Coach name</h3><p>Certification and one line about their style.</p></div><div class="coach"><div class="ph">B</div><h3>Coach name</h3><p>Certification and one line about their style.</p></div><div class="coach"><div class="ph">C</div><h3>Coach name</h3><p>Certification and one line about their style.</p></div></div></div></section>
+
+  <!-- MERIDIAN_REAL_BUSINESS_DATA -->
+  {{{realBusinessSection}}}
+  <footer><div class="wrap"><p><b style="color:#fff">{{businessName}}</b> &middot; 9 Mill Street, Your Town &middot; Mon to Sat</p><p><!-- Credit: you may remove this line. A link back is appreciated, never required. -->Template by <a href="https://ultimatewebtemplates.com/templates/studio-fit-ultimate">Ultimate Web Templates</a></p></div></footer>
+<script>document.querySelectorAll('[data-day]').forEach(function(b){b.addEventListener('click',function(){var d=b.getAttribute('data-day');document.querySelectorAll('[data-day]').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-tt]').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-tt')===d)})})});</script>
+</body>
+</html>

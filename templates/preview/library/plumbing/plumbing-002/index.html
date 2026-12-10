@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><!--uwt-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{businessName}}</title>
+<meta name="description" content="Licensed local plumbers. Same-day repairs.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- MERIDIAN_CONCEPT_BANNER -->
+  {{{conceptBanner}}}
+<div class="top"><div class="wrap"><span>Licensed and insured &middot; License #000000</span><span>Open 24/7 for emergencies</span></div></div>
+<header class="wrap nav"><a class="brand" href="#">{{businessName}}<span style="color:var(--blue)"> Plumbing</span></a><nav class="links"><a href="#services">Services</a><a href="#area">Service area</a><a href="#quote">Free quote</a><a class="btn" href="tel:{{phoneHref}}">Call now</a></nav></header>
+<section class="hero"><div class="wrap"><p class="eyebrow" style="color:var(--brand)">Plumber in {{address}}</p><h1>Leaks fixed today, by people you can trust.</h1><p>Same-day repairs, upfront prices and a clean-up before we leave. Call and talk to a real plumber, not a call center.</p><a class="phone" href="tel:{{phoneHref}}">{{phoneDisplay}}</a><div><a class="btn" href="#quote">Get a free quote</a></div><ul class="checks"><li>Upfront pricing</li><li>Same-day service</li><li>1-year warranty</li></ul></div>
+<svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="230" cy="160" r="140" fill="#2756d9"/><path d="M120 120h120v40h60v80h-40v-40h-60v40h-80z" fill="#ffcc1a"/><rect x="240" y="100" width="20" height="40" fill="#0b1b3a"/><path d="M300 250c0 14-10 24-22 24s-22-10-22-24 22-40 22-40 22 26 22 40z" fill="#7fb2ff"/></svg></section>
+<section id="services"><div class="wrap"><p class="eyebrow" style="color:var(--blue)">Services</p><h2 style="font-size:2.4rem">What we fix</h2><p>Sample prices: replace with your own. Clear starting prices build trust.</p><div class="services">
+<div class="svc"><div class="ic">&#128167;</div><h3>Leak repair</h3><p>Pipes, faucets and fittings, found and fixed fast.</p><p class="from">From $00</p></div>
+<div class="svc"><div class="ic">&#128703;</div><h3>Drain cleaning</h3><p>Kitchen, bathroom and main lines cleared without the mess.</p><p class="from">From $00</p></div>
+<div class="svc"><div class="ic">&#128293;</div><h3>Water heaters</h3><p>Repair and replacement, tank or tankless.</p><p class="from">From $00</p></div>
+<div class="svc"><div class="ic">&#128295;</div><h3>Toilets and fixtures</h3><p>Installs, repairs and upgrades done right.</p><p class="from">From $00</p></div>
+<div class="svc"><div class="ic">&#128680;</div><h3>Emergencies</h3><p>Burst pipe at 2am? We answer the phone.</p><p class="from">Call anytime</p></div>
+<div class="svc"><div class="ic">&#127968;</div><h3>Remodels</h3><p>Kitchen and bathroom plumbing for your project.</p><p class="from">Free estimate</p></div></div></div></section>
+<section class="area" id="area"><div class="wrap"><p class="eyebrow" style="color:var(--blue)">Service area</p><h2 style="font-size:2.4rem">Where we work</h2><ul class="towns"><li>{{address}}</li><li>Northside</li><li>Riverside</li><li>Oak Park</li><li>Hillcrest</li><li>Lakeview</li><li>Westfield</li><li>Eastgate</li><li>Pine Valley</li></ul></div></section>
+<section><div class="wrap"><p class="eyebrow" style="color:var(--blue)">Reviews</p><h2 style="font-size:2.4rem">What customers say</h2><div class="reviews"><div class="rev"><p>Paste a real review from Google or your customers here, with their permission.</p><b>Customer name, town</b></div><div class="rev"><p>Short, specific reviews work best: what was fixed and how fast.</p><b>Customer name, town</b></div><div class="rev"><p>Never write reviews yourself. Real words from real customers only.</p><b>Customer name, town</b></div></div></div></section>
+<section id="quote"><div class="wrap quote"><div><p class="eyebrow" style="color:var(--blue)">Free quote</p><h2 style="font-size:2.4rem">Tell us what is going on</h2><p>We reply within one business hour. For emergencies, call us instead.</p><a class="phone" href="tel:{{phoneHref}}" style="font:900 1.8rem var(--sans);color:var(--blue);text-decoration:none">{{phoneDisplay}}</a></div>
+<form action="#" method="post"><label for="n">Name</label><input id="n" name="name" required><label for="p">Phone</label><input id="p" name="phone" type="tel" required><label for="s">Service</label><select id="s" name="service"><option>Leak repair</option><option>Drain cleaning</option><option>Water heater</option><option>Something else</option></select><label for="m">Details</label><textarea id="m" name="message" rows="4"></textarea><button class="btn" type="submit">Send my request</button><small>Connect this form to your form service before going live.</small></form></div></section>
+
+  <!-- MERIDIAN_REAL_BUSINESS_DATA -->
+  {{{realBusinessSection}}}
+  <footer><div class="wrap"><p><b style="color:#fff">{{businessName}}</b> &middot; {{address}} &middot; {{phoneDisplay}}</p><p><!-- Credit: you may remove this line. A link back is appreciated, never required. -->Template by <a href="https://ultimatewebtemplates.com/templates/brightline-ultimate">Ultimate Web Templates</a></p></div></footer>
+<div class="callbar"><a class="btn" href="tel:{{phoneHref}}" style="background:var(--ink);color:#fff;border-color:var(--ink)">Call now</a><a class="btn" href="#quote">Free quote</a></div>
+</body>
+</html>

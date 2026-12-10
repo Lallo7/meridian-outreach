@@ -1,0 +1,38 @@
+{
+  "name": "cold-outreach-system",
+  "version": "1.0.0",
+  "description": "Local-first hybrid cold outreach pipeline: Maps discovery, site auditing, static proof generation (preview/audit/comparison + voiceover), Gmail drafts, SQLite CRM + optional Notion sync.",
+  "type": "module",
+  "scripts": {
+    "cli": "tsx src/cli.ts",
+    "dashboard": "tsx src/cli.ts dashboard",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "smoke": "tsx scripts/smoke-test.ts"
+  },
+  "dependencies": {
+    "@notionhq/client": "^2.2.15",
+    "cheerio": "^1.0.0",
+    "cities.json": "^1.1.67",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.7",
+    "edge-tts-universal": "^1.4.0",
+    "googleapis": "^144.0.0",
+    "handlebars": "^4.7.10",
+    "kokoro-js": "^1.2.1",
+    "msedge-tts": "^1.3.1",
+    "playwright": "^1.50.0",
+    "sharp": "^0.35.6",
+    "three": "^0.187.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/three": "^0.187.0",
+    "@types/topojson-client": "^3.1.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

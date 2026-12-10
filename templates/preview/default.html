@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{BUSINESS_NAME}} — {{NICHE_TITLE}} in {{CITY}}</title>
+  <style>
+    :root {
+      --accent: {{ACCENT}};
+      --accent-dark: {{ACCENT_DARK}};
+      --accent-soft: {{ACCENT_SOFT}};
+      --hero-bg: {{HERO_BG}};
+      --ink: #0f172a;
+      --muted: #475569;
+      --surface: #ffffff;
+      --bg: #f8fafc;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; overflow-x: hidden; }
+
+    /* Concept Banner */
+    .concept-bar { background: #0f172a; color: #cbd5e1; font-size: 13px; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .concept-bar strong { color: #fff; }
+    .concept-pill { background: var(--accent); color: #fff; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; }
+    .concept-bar a { color: #93c5fd; font-weight: 600; text-decoration: none; }
+
+    /* Glass Header */
+    header { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav { max-width: 1140px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--muted); text-decoration: none; transition: color .15s; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 14px; padding: 11px 20px; border-radius: 10px; text-decoration: none; cursor: pointer; border: none; transition: transform .15s, background .15s, box-shadow .15s; }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(15,23,42,.15); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-glass { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(8px); }
+    .btn-glass:hover { background: rgba(255,255,255,.2); }
+
+    /* Hero */
+    .hero-wrap { position: relative; background: var(--hero-bg); color: #fff; overflow: hidden; }
+    .hero-bg-img { position: absolute; inset: 0; background-image: linear-gradient(105deg, rgba(11,17,32,.93) 0%, rgba(11,17,32,.78) 55%, rgba(11,17,32,.55) 100%), url('{{HERO_IMAGE}}'); background-size: cover; background-position: center; }
+    .hero { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; padding: 78px 24px 86px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); color: #e2e8f0; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+    h1 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 18px; font-weight: 800; }
+    .hero-lead { font-size: 18px; color: #cbd5e1; margin-bottom: 28px; max-width: 560px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: #cbd5e1; }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Interactive Quote Card */
+    .quote-card { background: rgba(255,255,255,.97); color: var(--ink); border-radius: 18px; padding: 26px; box-shadow: 0 24px 50px rgba(0,0,0,.35); }
+    .quote-card h3 { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+    .quote-card p.sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .q-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .q-field label { font-size: 12px; font-weight: 700; color: #334155; }
+    .q-field input, .q-field select { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
+    .q-field input:focus, .q-field select:focus { outline: none; border-color: var(--accent); }
+    .q-result { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 13px; font-weight: 600; }
+
+    /* Sections & Framer-style Scroll Reveal */
+    section { max-width: 1140px; margin: 0 auto; padding: 72px 24px; }
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 40px; }
+    .sec-tag { display: inline-block; background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+    .sec-head h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; box-shadow: 0 6px 24px rgba(15,23,42,.04); transition: transform .25s ease, box-shadow .25s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(15,23,42,.08); }
+    .card-num { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-dark); font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 14px; }
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .stars { color: #f59e0b; letter-spacing: 2px; margin-bottom: 10px; font-size: 16px; }
+    .quote-text { font-style: italic; color: #1e293b; font-size: 15px; }
+
+    /* Location + Map */
+    .loc-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: stretch; }
+    .map-frame { width: 100%; min-height: 300px; border: 1px solid var(--border); border-radius: 16px; position: relative; z-index: 1; }
+    .info-row { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .info-row:last-child { border-bottom: none; }
+    .info-row strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 2px; }
+
+    /* FAQ Accordion */
+    .faq-list { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+    details.faq { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+    details.faq summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.faq summary::after { content: "+"; font-size: 20px; color: var(--accent); font-weight: 400; }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Footer & Floating Mobile Bar */
+    footer { background: #0f172a; color: #94a3b8; padding: 48px 24px 88px; text-align: center; font-size: 14px; }
+    footer strong { color: #fff; }
+    footer a { color: #93c5fd; }
+    .mobile-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: #fff; border-top: 1px solid var(--border); padding: 10px 16px; gap: 10px; box-shadow: 0 -8px 24px rgba(15,23,42,.1); }
+
+    @media (max-width: 860px) {
+      .hero, .loc-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept-bar">
+    <span class="concept-pill">Interactive Concept</span>
+    <span>Concept preview made for <strong>{{BUSINESS_NAME}}</strong> by {{SENDER_NAME}} ({{SENDER_BUSINESS}})</span>
+    <a href="{{BOOKING_URL}}">Want this live? Book 10 min →</a>
+  </div>
+
+  <header>
+    <div class="nav">
+      <div class="brand"><span class="brand-dot"></span> {{BUSINESS_NAME}}</div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#location">Coverage</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary" href="tel:{{PHONE_RAW}}">Call {{PHONE_DISPLAY}}</a>
+    </div>
+  </header>
+
+  <div class="hero-wrap">
+    <div class="hero-bg-img"></div>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">{{RATING_BADGE}}</div>
+        <h1>{{NICHE_TITLE}} You Can Rely On in {{CITY}}</h1>
+        <p class="hero-lead">{{HERO_SUB}}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:{{PHONE_RAW}}">Tap to Call {{PHONE_DISPLAY}}</a>
+          <a class="btn btn-glass" href="#services">Explore Services</a>
+        </div>
+        <div class="trust-row">
+          <span>✓ Local {{CITY}} Team</span>
+          <span>✓ Clear Upfront Quotes</span>
+          <span>✓ Verified Google Reviews</span>
+        </div>
+      </div>
+
+      <div class="quote-card" id="quote">
+        <h3>Request a Quick Callback</h3>
+        <p class="sub">Interactive preview — customers can request a quote in 20 seconds.</p>
+        <form id="quoteForm">
+          <div class="q-field">
+            <label>What do you need help with?</label>
+            <select id="qService">{{QUOTE_OPTIONS_HTML}}</select>
+          </div>
+          <div class="q-field">
+            <label>Your Name</label>
+            <input id="qName" type="text" placeholder="e.g. Sarah Jenkins" required />
+          </div>
+          <div class="q-field">
+            <label>Phone Number</label>
+            <input id="qPhone" type="tel" placeholder="Best number to call back" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Request Free Estimate</button>
+          <div id="qResult" class="q-result"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <section id="services" class="reveal">
+    <div class="sec-head">
+      <span class="sec-tag">{{EYEBROW}}</span>
+      <h2>Services Across {{CITY}}</h2>
+      <p>Clear, dependable local service from {{BUSINESS_NAME}} — built around fast response and honest pricing.</p>
+    </div>
+    <div class="grid-3">
+      {{SERVICES_HTML}}
+    </div>
+  </section>
+
+  <section id="reviews" class="reveal" style="padding-top:16px">
+    <div class="sec-head">
+      <span class="sec-tag">Local Reputation</span>
+      <h2>What {{CITY}} Customers Say</h2>
+      <p>Real feedback from local homeowners and businesses on Google.</p>
+    </div>
+    <div class="grid-3">
+      {{REVIEWS_HTML}}
+    </div>
+  </section>
+
+  <section id="location" class="reveal" style="padding-top:16px">
+    <div class="sec-head">
+      <span class="sec-tag">Local Coverage</span>
+      <h2>Serving {{CITY}} &amp; Surrounding Areas</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="card">
+        <div class="info-row"><strong>Business</strong>{{BUSINESS_NAME}}</div>
+        <div class="info-row"><strong>Phone</strong><a href="tel:{{PHONE_RAW}}" style="color:var(--accent);font-weight:800;text-decoration:none">{{PHONE_DISPLAY}}</a></div>
+        <div class="info-row"><strong>Address</strong>{{ADDRESS}}</div>
+        <div class="info-row"><strong>Hours</strong>{{HOURS}}</div>
+        <div style="margin-top:18px">
+          <a class="btn btn-primary" style="width:100%" href="tel:{{PHONE_RAW}}">Call {{PHONE_DISPLAY}} Now</a>
+        </div>
+      </div>
+      <iframe
+        class="map-frame"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q={{MAP_QUERY}}&output=embed"
+        title="Map of {{BUSINESS_NAME}} in {{CITY}}">
+      </iframe>
+    </div>
+  </section>
+
+  <section id="faq" class="reveal" style="padding-top:16px">
+    <div class="sec-head">
+      <span class="sec-tag">Common Questions</span>
+      <h2>Quick Answers Before You Call</h2>
+    </div>
+    <div class="faq-list">
+      {{FAQ_HTML}}
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>{{BUSINESS_NAME}}</strong> · {{CITY}}, {{COUNTRY}}</p>
+    <p style="margin-top:8px">Interactive concept preview prepared by {{SENDER_NAME}} ({{SENDER_BUSINESS}}). Ready to launch this on your domain? <a href="{{BOOKING_URL}}">Book a 10-minute chat</a>.</p>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn-primary" style="flex:1" href="tel:{{PHONE_RAW}}">Call {{PHONE_DISPLAY}}</a>
+    <a class="btn" style="flex:1;background:#f1f5f9;color:#0f172a" href="#quote">Free Quote</a>
+  </div>
+
+  <script>
+    // Smooth Framer-style scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // Interactive Quote Estimator preview
+    document.getElementById("quoteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const svc = document.getElementById("qService").value;
+      const name = document.getElementById("qName").value.trim();
+      const res = document.getElementById("qResult");
+      res.style.display = "block";
+      res.textContent = `Preview mode: Thanks ${name || "there"}! On the live site, this instantly emails & texts {{BUSINESS_NAME}} your "${svc}" request.`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian</title>
+  <style>
+    :root {
+      --bg: #070c18;
+      --sidebar: rgba(11, 18, 34, 0.86);
+      --topbar: rgba(7, 12, 24, 0.84);
+      --panel: #0f172a;
+      --panel-soft: #16213a;
+      --table-head: #0b1222;
+      --table-hover: rgba(56, 189, 248, 0.05);
+      --border: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.25);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #0a84ff;
+      --accent-h: #2997ff;
+      --green: #30d158;
+      --green-dark: #86efac;
+      --amber: #ff9f0a;
+      --red: #ff453a;
+      --purple: #bf5af2;
+      --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+      --btn-bg: #16213a;
+      --btn-hover: #1e2d4d;
+      --input-bg: #091020;
+      --draft-bg: #080e1c;
+      --row-soft: #0b1326;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+    body.light {
+      --bg: #f5f5f7;
+      --sidebar: rgba(255, 255, 255, 0.84);
+      --topbar: rgba(245, 245, 247, 0.86);
+      --panel: #ffffff;
+      --panel-soft: #f5f5f7;
+      --table-head: #fafafa;
+      --table-hover: #fafafa;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #0071e3;
+      --accent-h: #0077ed;
+      --green-dark: #1f8b33;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.06);
+      --btn-bg: #ffffff;
+      --btn-hover: #f0f0f2;
+      --input-bg: #ffffff;
+      --draft-bg: #f5f5f7;
+      --row-soft: #f5f5f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ANIMATIONS */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.25); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes islandIn { from { opacity: 0; transform: translate(-50%, -18px) scale(0.94); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+    section:not(.hidden) { animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+    .spinner {
+      width: 13px; height: 13px; border: 2px solid rgba(255,255,255,0.28);
+      border-top-color: currentColor; border-radius: 50%;
+      animation: spin 0.7s linear infinite; display: inline-block; flex-shrink: 0;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot.connected { background: #30d158; box-shadow: 0 0 8px rgba(48,209,88,.65); animation: pulseDot 2.4s ease-in-out infinite; }
+    .dot.optional { background: #ff9f0a; }
+    .dot.offline { background: #ff453a; }
+    .ico { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 242px; flex-shrink: 0; background: var(--sidebar);
+      backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-right: 1px solid var(--border); display: flex; flex-direction: column;
+      padding: 20px 14px; position: sticky; top: 0; height: 100vh;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 4px 8px 18px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .brand-name { font-size: 16px; font-weight: 700; letter-spacing: -0.025em; color: var(--text); }
+    .brand-tag { font-size: 11px; color: var(--muted); display: block; margin-top: -2px; }
+    .nav-group-label { font-size: 11px; font-weight: 600; color: #86868b; padding: 12px 10px 5px; letter-spacing: -0.01em; }
+    .nav-btn {
+      width: 100%; background: transparent; border: none; color: var(--muted);
+      padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 500;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      text-align: left; margin-bottom: 2px; transition: background 0.15s, color 0.15s, transform 0.12s;
+    }
+    .nav-btn-left { display: inline-flex; align-items: center; gap: 9px; }
+    .nav-btn:hover { background: rgba(148, 163, 184, 0.11); color: var(--text); }
+    .nav-btn.active { background: rgba(10, 132, 255, 0.18); color: var(--accent); font-weight: 600; }
+    .nav-badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--panel-soft); color: var(--muted); font-weight: 600; }
+    .nav-btn.active .nav-badge { background: rgba(10, 132, 255, 0.24); color: var(--accent); }
+    .sidebar-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .ai-pill { font-size: 11px; padding: 6px 10px; border-radius: 999px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .ai-pill.on { background: rgba(48, 209, 88, 0.14); color: var(--green-dark); }
+    .ai-pill.off { background: rgba(255, 69, 58, 0.14); color: #fca5a5; }
+
+    /* MAIN */
+    .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      background: var(--topbar); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border); padding: 14px 26px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 25;
+    }
+    .page-title h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.025em; color: var(--text); display: flex; align-items: center; gap: 10px; }
+    .page-title p { font-size: 12px; color: var(--muted); }
+    .live-op-pill {
+      display: none; align-items: center; gap: 7px; font-size: 12px; font-weight: 600;
+      padding: 4px 12px; border-radius: 999px; background: rgba(10, 132, 255, 0.16); color: var(--accent);
+      border: 1px solid rgba(10, 132, 255, 0.35);
+    }
+    .live-op-pill.active { display: inline-flex; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .content { padding: 24px 26px 64px; max-width: 1320px; width: 100%; }
+
+    /* BUTTONS & INPUTS */
+    button, .btn {
+      background: var(--btn-bg); color: var(--text); border: 1px solid var(--border-strong);
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      white-space: nowrap; transition: all 0.15s ease;
+    }
+    button:hover:not(:disabled), .btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-h); }
+    .btn-green { background: #16a34a; border-color: #16a34a; color: #fff; font-weight: 600; }
+    .btn-green:hover:not(:disabled) { background: #15803d; }
+    .btn-danger { background: rgba(255, 69, 58, 0.14); border-color: rgba(255, 69, 58, 0.35); color: #ff6961; }
+    .btn-danger:hover:not(:disabled) { background: rgba(255, 69, 58, 0.22); }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+    input, select, textarea {
+      background: var(--input-bg); color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: 10px; padding: 8px 11px; font-size: 13px; font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.18); }
+
+    /* CARDS & GRIDS */
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+    .kpi {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 15px 17px; box-shadow: var(--shadow-sm); cursor: pointer; position: relative; overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .kpi:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-md); }
+    .kpi::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--kpi-accent, var(--accent)); opacity: 0.78; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .kpi .label { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .kpi .pct { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+    .kpi .num { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; margin-top: 4px; color: var(--text); font-variant-numeric: tabular-nums; }
+    .kpi-bar { height: 4px; border-radius: 999px; background: var(--panel-soft); margin-top: 10px; overflow: hidden; }
+    .kpi-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--kpi-accent, var(--accent)); transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* ALIVE OVERVIEW HERO & TELEMETRY */
+    @keyframes eqWave { 0%, 100% { transform: scaleY(0.32); opacity: 0.6; } 50% { transform: scaleY(1); opacity: 1; } }
+    @keyframes radarSweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .overview-hero {
+      position: relative; overflow: hidden; margin-bottom: 20px; border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong); padding: 22px 24px;
+      background: radial-gradient(circle at 88% 18%, rgba(10, 132, 255, 0.22), transparent 50%),
+                  radial-gradient(circle at 12% 88%, rgba(48, 209, 88, 0.12), transparent 45%),
+                  var(--panel);
+      box-shadow: var(--shadow-md); display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: center;
+    }
+    .hero-status-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; background: rgba(48, 209, 88, 0.14); color: var(--green-dark);
+      border: 1px solid rgba(48, 209, 88, 0.28);
+    }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .eq-bars span { width: 2.5px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; animation: eqWave 1.1s ease-in-out infinite; }
+    .eq-bars span:nth-child(2) { animation-delay: 0.18s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.36s; }
+    .eq-bars span:nth-child(4) { animation-delay: 0.54s; }
+    .hero-title { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; color: var(--text); margin-bottom: 5px; }
+    .hero-sub { font-size: 13px; color: var(--muted); max-width: 620px; margin-bottom: 14px; }
+    .market-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .market-chip {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; background: var(--row-soft); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer; transition: border-color 0.15s, transform 0.15s;
+    }
+    .market-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-telemetry {
+      background: var(--row-soft); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .rings-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ring-card { display: flex; align-items: center; gap: 11px; }
+    .ring-svg { width: 56px; height: 56px; transform: rotate(-90deg); flex-shrink: 0; }
+    .ring-bg { fill: none; stroke: var(--border-strong); stroke-width: 5.5; }
+    .ring-fg { fill: none; stroke-width: 5.5; stroke-linecap: round; transition: stroke-dashoffset 0.85s cubic-bezier(0.16, 1, 0.3, 1); }
+    .mix-bar { height: 8px; border-radius: 999px; background: var(--panel-soft); overflow: hidden; display: flex; gap: 2px; }
+    .mix-seg { height: 100%; transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .mix-legend { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+    .funnel-bar { height: 7px; width: 110px; border-radius: 999px; background: var(--panel-soft); overflow: hidden; display: inline-flex; vertical-align: middle; }
+    .funnel-row { cursor: pointer; transition: background 0.15s; }
+    .lead-spot-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; background: var(--row-soft); border: 1px solid var(--border); border-radius: 12px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .lead-spot-card:hover { transform: translateX(3px); border-color: var(--accent); }
+    .mini-stream-item {
+      display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px;
+      background: var(--row-soft); border: 1px solid var(--border); font-size: 11.5px;
+    }
+
+    .overview-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-bottom: 20px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .card-pad { padding: 20px; }
+    .card h3 { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+    /* LIVE CONNECTIONS GRID */
+    .conn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .conn-item {
+      background: var(--row-soft); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; transition: border-color 0.15s;
+    }
+    .conn-item:hover { border-color: var(--accent); }
+    .conn-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .conn-title { font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .conn-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* 3D WEBGL EARTH & STRATEGIC LAUNCHER */
+    .earth-grid { display: grid; grid-template-columns: 1.54fr 0.96fr; gap: 18px; align-items: stretch; }
+    .earth-stage {
+      background: radial-gradient(circle at 50% 42%, #0e2046 0%, #060d1f 68%, #030712 100%);
+      border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md); position: relative; overflow: hidden; height: 100%; min-height: 670px;
+    }
+    #earthCanvas { width: 100%; height: 100%; cursor: grab; display: block; }
+    #earthCanvas:active { cursor: grabbing; }
+    .earth-hud-tl {
+      position: absolute; top: 14px; left: 14px; z-index: 6; display: flex; flex-direction: column; gap: 8px; max-width: 340px; width: calc(100% - 170px);
+    }
+    .earth-search-wrap { position: relative; }
+    .earth-search-input {
+      width: 100%; background: rgba(8, 15, 32, 0.78); backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.28); color: #f8fafc; border-radius: 999px;
+      padding: 8px 14px; font-size: 12.5px;
+    }
+    .earth-search-input::placeholder { color: #94a3b8; }
+    .earth-search-results {
+      position: absolute; top: 38px; left: 0; right: 0; background: rgba(9, 17, 36, 0.96);
+      backdrop-filter: blur(16px); border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 14px;
+      max-height: 220px; overflow-y: auto; display: none; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); z-index: 12;
+    }
+    .earth-search-results.open { display: block; }
+    .earth-search-item {
+      padding: 8px 12px; font-size: 12px; color: #f1f5f9; cursor: pointer; display: flex; justify-content: space-between;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .earth-search-item:hover { background: rgba(10, 132, 255, 0.22); }
+    .region-bar {
+      display: inline-flex; flex-wrap: wrap; background: rgba(8, 15, 32, 0.72); backdrop-filter: blur(12px);
+      padding: 3px; border-radius: 999px; gap: 2px; border: 1px solid rgba(148, 163, 184, 0.24); width: fit-content;
+    }
+    .region-btn { padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 999px; background: transparent; border: none; color: #cbd5e1; }
+    .region-btn:hover { background: var(--accent); color: #fff; }
+    .earth-hud-tr {
+      position: absolute; top: 14px; right: 14px; z-index: 6; display: flex; flex-direction: column; gap: 6px; align-items: flex-end;
+    }
+    .earth-ctrl-group {
+      display: inline-flex; flex-direction: column; gap: 4px; background: rgba(8, 15, 32, 0.74); backdrop-filter: blur(12px);
+      padding: 4px; border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.24);
+    }
+    .earth-ctrl-btn {
+      padding: 5px 9px; font-size: 11px; font-weight: 600; border-radius: 9px; background: transparent;
+      border: 1px solid transparent; color: #e2e8f0; min-width: 30px;
+    }
+    .earth-ctrl-btn:hover { background: rgba(56, 189, 248, 0.18); transform: none; }
+    .earth-ctrl-btn.active { background: rgba(10, 132, 255, 0.3); border-color: rgba(56, 189, 248, 0.55); color: #fff; }
+    .earth-intel-bar {
+      position: absolute; bottom: 14px; left: 14px; right: 14px; z-index: 6;
+      background: rgba(8, 15, 32, 0.84); backdrop-filter: blur(16px); border: 1px solid rgba(148, 163, 184, 0.26);
+      border-radius: 16px; padding: 12px 15px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      color: #f8fafc;
+    }
+    .earth-intel-bar .muted { color: #94a3b8; }
+    .earth-tooltip {
+      position: absolute; pointer-events: none; background: rgba(8, 15, 32, 0.95); border: 1px solid var(--accent);
+      color: #fff; font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px; display: none; white-space: nowrap; z-index: 15;
+    }
+    .niche-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .niche-pill {
+      padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 999px; background: var(--row-soft);
+      border: 1px solid var(--border); color: var(--muted); cursor: pointer; text-transform: capitalize;
+    }
+    .niche-pill:hover, .niche-pill.active { background: rgba(10, 132, 255, 0.18); border-color: var(--accent); color: var(--text); }
+    .queue-box {
+      background: var(--row-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 7px; max-height: 175px; overflow-y: auto;
+    }
+    .queue-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px;
+      padding: 6px 8px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border);
+    }
+    .q-pill { font-size: 9.5px; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; }
+    .q-queued { background: rgba(148, 163, 184, 0.2); color: var(--muted); }
+    .q-running { background: rgba(10, 132, 255, 0.22); color: var(--accent); }
+    .q-cooldown { background: rgba(255, 159, 10, 0.2); color: #fcd34d; }
+    .q-done { background: rgba(48, 209, 88, 0.2); color: #6ee7b7; }
+    .q-skipped { background: rgba(255, 159, 10, 0.15); color: #fdba74; }
+    .q-error, .q-cancelled { background: rgba(255, 69, 58, 0.2); color: #fca5a5; }
+    .launch-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .log-box { background: #050914; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #86efac; min-height: 92px; max-height: 150px; overflow-y: auto; white-space: pre-wrap; }
+
+    /* TABLE */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; word-wrap: break-word; }
+    th { background: var(--table-head); font-size: 11px; font-weight: 600; color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--table-hover); }
+    .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+    .pill.no_site { background: rgba(191, 90, 242, 0.18); color: #d8b4fe; }
+    .pill.weak_site { background: rgba(255, 69, 58, 0.18); color: #fca5a5; }
+    .pill.decent_site { background: rgba(10, 132, 255, 0.18); color: #7cc4ff; }
+    .score-pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11.5px; white-space: nowrap; }
+    .score-hot { background: rgba(48, 209, 88, 0.18); color: #6ee7b7; }
+    .score-warm { background: rgba(255, 159, 10, 0.18); color: #fcd34d; }
+    .score-std { background: var(--panel-soft); color: var(--muted); }
+    .notes-input { width: 100%; min-height: 32px; font-size: 11.5px; padding: 5px 7px; border-radius: 8px; }
+    .status-sel { width: 100%; font-size: 11.5px; padding: 5px 6px; border-radius: 8px; }
+
+    /* DRAFTS & SETTINGS */
+    .draft-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+    .draft-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .draft-body { background: var(--draft-bg); border: 1px solid var(--border); border-radius: 10px; padding: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: pre-wrap; color: var(--text); width: 100%; }
+    .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+    .settings-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .dnc-form { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px; border-bottom: 1px solid var(--border); background: var(--table-head); }
+
+    /* MODAL, DYNAMIC-ISLAND TOAST & NOTIFICATION CENTER */
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: rgba(11, 18, 34, 0.94); border: 1px solid rgba(56, 189, 248, 0.4);
+      backdrop-filter: saturate(180%) blur(18px); color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45); display: none; align-items: center; gap: 9px; z-index: 120;
+      animation: islandIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .notif-wrap { position: relative; }
+    .notif-dot { position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%; background: #30d158; border: 2px solid var(--bg); }
+    .notif-pop {
+      position: absolute; top: 44px; right: 0; width: 340px; max-height: 380px; overflow-y: auto;
+      background: var(--panel); border: 1px solid var(--border-strong); border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48); padding: 14px; display: none; z-index: 90;
+      animation: fadeUp 0.2s ease;
+    }
+    .notif-pop.open { display: block; }
+    .notif-item { padding: 9px 10px; border-radius: 10px; background: var(--row-soft); border: 1px solid var(--border); margin-bottom: 7px; font-size: 12px; }
+    .notif-item:last-child { margin-bottom: 0; }
+    .v-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(10, 132, 255, 0.18); color: var(--accent); margin-left: 6px; vertical-align: middle; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 80; padding: 20px; }
+    .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; max-width: 620px; width: 100%; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; gap: 14px; }
+
+    /* HEADER LOG TRACKER & LIVE DEBUG DRAWER */
+    .log-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px;
+      background: var(--row-soft); border: 1px solid var(--border-strong); color: var(--text); font-size: 12px; font-weight: 600;
+    }
+    .log-pill:hover { border-color: var(--accent); background: var(--btn-hover); }
+    .log-ticker {
+      max-width: 145px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--muted);
+    }
+    .log-count-badge { font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: rgba(10, 132, 255, 0.18); color: var(--accent); font-weight: 700; }
+    .log-err-badge { font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: rgba(255, 69, 58, 0.22); color: #ff6961; font-weight: 700; display: none; }
+    .log-err-badge.visible { display: inline-block; }
+    .logs-drawer-bg {
+      position: fixed; inset: 0; background: rgba(4, 8, 18, 0.58); backdrop-filter: blur(6px);
+      display: none; justify-content: flex-end; z-index: 95;
+    }
+    .logs-drawer-bg.open { display: flex; }
+    .logs-drawer {
+      width: min(740px, 100vw); height: 100vh; background: var(--panel); border-left: 1px solid var(--border-strong);
+      box-shadow: -18px 0 50px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; padding: 20px; gap: 12px;
+      animation: fadeUp 0.18s ease;
+    }
+    .logs-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .log-tabs { display: inline-flex; background: var(--panel-soft); padding: 3px; border-radius: 999px; border: 1px solid var(--border); gap: 2px; }
+    .log-tab { background: transparent; border: none; color: var(--muted); font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    .log-tab.active { background: var(--accent); color: #fff; }
+    .logs-stream {
+      flex: 1; overflow-y: auto; background: #050914; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; display: flex; flex-direction: column; gap: 6px;
+    }
+    body.light .logs-stream { background: #f8fafc; color: #0f172a; }
+    .log-row {
+      display: grid; grid-template-columns: 82px 66px 1fr auto; gap: 8px; align-items: center;
+      padding: 6px 8px; border-radius: 8px; background: rgba(148, 163, 184, 0.06); border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .log-row > :first-child { white-space: nowrap; }
+    .log-row.lvl-error { background: rgba(255, 69, 58, 0.12); border-color: rgba(255, 69, 58, 0.35); }
+    .log-row.lvl-warn { background: rgba(255, 159, 10, 0.11); border-color: rgba(255, 159, 10, 0.3); }
+    .log-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 1px 6px; border-radius: 6px; text-align: center; }
+    .log-tag.ui { background: rgba(191, 90, 242, 0.2); color: #d8b4fe; }
+    .log-tag.api { background: rgba(10, 132, 255, 0.22); color: #7cc4ff; }
+    .log-tag.server, .log-tag.http, .log-tag.prospect, .log-tag.ops { background: rgba(48, 209, 88, 0.18); color: #6ee7b7; }
+    .log-tag.error { background: rgba(255, 69, 58, 0.24); color: #fca5a5; }
+    body.light .log-tag.ui { color: #7e22ce; }
+    body.light .log-tag.api { color: #0369a1; }
+    body.light .log-tag.server, body.light .log-tag.http, body.light .log-tag.prospect, body.light .log-tag.ops { color: #15803d; }
+    body.light .log-tag.error { color: #b91c1c; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 12px; }
+    a.link { color: var(--accent); text-decoration: none; }
+    a.link:hover { text-decoration: underline; }
+
+    @media (max-width: 1180px) { .log-ticker { display: none; } }
+    @media (max-width: 1024px) {
+      .earth-grid, .overview-grid, .overview-hero { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .sidebar { width: 204px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- FROSTED SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Meridian Logo">
+        <defs>
+          <linearGradient id="mGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0A84FF"/>
+            <stop offset="1" stop-color="#5E5CE6"/>
+          </linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="11" fill="url(#mGrad)"/>
+        <circle cx="20" cy="20.5" r="10" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="1.7"/>
+        <ellipse cx="20" cy="20.5" rx="4.8" ry="10" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.2"/>
+        <path d="M10.5 20.5H29.5" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.2"/>
+        <circle cx="24" cy="15.2" r="2.7" fill="#30D158" stroke="#FFFFFF" stroke-width="1"/>
+      </svg>
+      <div>
+        <div class="brand-name">Meridian</div>
+        <span class="brand-tag">Outreach Workspace</span>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Command</div>
+    <button class="nav-btn active" data-sec="overview" onclick="switchSection('overview')" title="Dashboard summary, hottest leads, and live system connections">
+      <span class="nav-btn-left">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Overview
+      </span>
+    </button>
+    <button class="nav-btn" data-sec="globe" onclick="switchSection('globe')" title="Spin the 3D Earth to pick a city and launch a new prospecting run">
+      <span class="nav-btn-left">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        3D Earth &amp; Launch
+      </span>
+      <span class="nav-badge">3D</span>
+    </button>
+    <button class="nav-btn" data-sec="voice" onclick="switchSection('voice')" title="Audition natural Kokoro-82M neural voices, edit audit scripts, and upgrade voiceovers">
+      <span class="nav-btn-left">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        Voice Studio
+      </span>
+      <span class="nav-badge">AI</span>
+    </button>
+
+    <div class="nav-group-label">Pipeline</div>
+    <button class="nav-btn" data-sec="leads" onclick="switchSection('leads')" title="View, filter, score, and manage all discovered business leads">
+      <span class="nav-btn-left">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Leads Pipeline
+      </span>
+      <span class="nav-badge" id="navLeadCount">0</span>
+    </button>
+    <button class="nav-btn" data-sec="callmode" onclick="switchSection('callmode')" title="Focused 1-by-1 power dialer for phone-only and engaged leads with AI call scripts">
+      <span class="nav-btn-left">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Mode
+      </span>
+      <span class="nav-badge" id="navCallCount">0</span>
+    </button>
+    <button class="nav-btn" data-sec="drafts" onclick="switchSection('drafts')" title="Review, edit, copy, or open ready cold email drafts">
+      <span class="nav-btn-left">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Email Outbox
+      </span>
+      <span class="nav-badge" id="navDraftCount">0</span>
+    </button>
+    <button class="nav-btn" data-sec="dnc" onclick="switchSection('dnc')" title="Manage permanently blocked emails, phones, and domains">
+      <span class="nav-btn-left">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m4.9 4.9 14.2 14.2"/></svg>
+        Do-Not-Contact
+      </span>
+      <span class="nav-badge" id="navDncCount">0</span>
+    </button>
+
+    <div class="nav-group-label">System</div>
+    <button class="nav-btn" data-sec="settings" onclick="switchSection('settings')" title="Configure sender profile, Framer remix links, .env keys, and daily schedule">
+      <span class="nav-btn-left">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        Settings &amp; Integrations
+      </span>
+    </button>
+
+    <div class="sidebar-foot">
+      <div id="aiBadge" class="ai-pill off"><span class="dot offline"></span> Checking AI...</div>
+      <button class="btn-sm" style="width:100%" onclick="toggleTheme()" id="themeBtn" title="Switch between Dark and Light appearance">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        Light Appearance
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="main">
+    <header class="topbar">
+      <div class="page-title">
+        <h2>
+          <span id="secHeading">Command Overview</span>
+          <span id="liveOpPill" class="live-op-pill"><span class="spinner"></span><span id="liveOpText">Working...</span></span>
+        </h2>
+        <p id="profileLabel">Loading local workspace...</p>
+      </div>
+      <div class="actions">
+        <button class="btn-green" onclick="switchSection('globe')" title="Open 3D Earth to choose a city and find new leads">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          New Prospecting Run
+        </button>
+        <a class="btn" href="/gallery/" target="_blank" title="Inspect all 20 curated website templates in the preview gallery">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Templates
+        </a>
+        <a class="btn" href="/api/export/csv" title="Download all leads as a CSV spreadsheet">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export CSV
+        </a>
+        <button id="btnFollowups" onclick="runFollowups(this)" title="Check all sent leads and draft any Day-3 or Day-7 follow-ups due today">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          Check Follow-Ups
+        </button>
+        <button id="btnDeploy" class="btn-primary" onclick="deployNetlify(this)" title="Publish all generated proof pages (previews, audits, comparisons) to Netlify">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+          Deploy Proofs Live
+        </button>
+        <button id="logsToggleBtn" class="log-pill" onclick="toggleLogsDrawer()" title="Open live interaction, API &amp; server debug logs">
+          <span id="headerLogDot" class="dot connected"></span>
+          <span>Logs</span>
+          <span id="headerLogPreview" class="log-ticker">Ready</span>
+          <span id="headerLogCount" class="log-count-badge">0</span>
+          <span id="headerErrBadge" class="log-err-badge">0 err</span>
+        </button>
+        <div class="notif-wrap">
+          <button onclick="toggleNotifCenter()" title="Live Activity & Notifications" style="padding:7px 11px">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="notifDot" class="notif-dot"></span>
+          </button>
+          <div id="notifPop" class="notif-pop">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <strong style="font-size:13px">Activity &amp; Notifications</strong>
+              <button class="btn-sm" onclick="clearNotifs()">Clear</button>
+            </div>
+            <div id="notifList"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- SECTION 1: OVERVIEW -->
+      <section id="sec-overview">
+        <div class="overview-hero" id="overviewHero">
+          <div>
+            <div class="hero-status-row">
+              <span class="live-badge" id="heroLiveBadge">
+                <span class="dot connected"></span>
+                <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span id="heroPulseLabel">System Live</span>
+              </span>
+              <span class="muted" id="heroClockLabel">Syncing workspace telemetry...</span>
+            </div>
+            <div class="hero-title" id="heroHeadline">Outreach Command Center</div>
+            <p class="hero-sub" id="heroSummary">Loading qualified businesses, proof readiness, and follow-up schedule...</p>
+            <div class="market-chips" id="heroMarketChips"></div>
+            <div class="hero-actions">
+              <button class="btn-primary btn-sm" onclick="switchSection('globe')">Launch 3D Earth</button>
+              <button class="btn btn-sm" onclick="switchSection('callmode')">Open Call Queue</button>
+              <button class="btn btn-sm" onclick="switchSection('drafts')">Review Outbox</button>
+              <button class="btn btn-sm" onclick="toggleLogsDrawer()">Live Debugger</button>
+            </div>
+          </div>
+
+          <div class="hero-telemetry">
+            <div class="rings-row">
+              <div class="ring-card">
+                <svg class="ring-svg" viewBox="0 0 60 60">
+                  <circle class="ring-bg" cx="30" cy="30" r="24"></circle>
+                  <circle id="ringProofs" class="ring-fg" cx="30" cy="30" r="24" stroke="var(--accent)" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
+                </svg>
+                <div>
+                  <div style="font-size:18px;font-weight:700;font-variant-numeric:tabular-nums" id="ringProofsPct">0%</div>
+                  <div class="muted">Proofs Built</div>
+                </div>
+              </div>
+              <div class="ring-card">
+                <svg class="ring-svg" viewBox="0 0 60 60">
+                  <circle class="ring-bg" cx="30" cy="30" r="24"></circle>
+                  <circle id="ringReach" class="ring-fg" cx="30" cy="30" r="24" stroke="var(--green)" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
+                </svg>
+                <div>
+                  <div style="font-size:18px;font-weight:700;font-variant-numeric:tabular-nums" id="ringReachPct">0%</div>
+                  <div class="muted">Contactable</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:6px">
+                <strong>Lead Classification Mix</strong>
+                <span class="muted" id="heroMixTotal">0 leads</span>
+              </div>
+              <div class="mix-bar">
+                <div id="mixNoSite" class="mix-seg" style="width:0%;background:#bf5af2" title="No Site"></div>
+                <div id="mixWeakSite" class="mix-seg" style="width:0%;background:#ff453a" title="Weak Site"></div>
+                <div id="mixDecentSite" class="mix-seg" style="width:0%;background:#0a84ff" title="Decent Site"></div>
+              </div>
+              <div class="mix-legend" style="margin-top:6px" id="heroMixLegend"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpis" id="kpis"></div>
+
+        <div class="overview-grid">
+          <div class="card card-pad">
+            <h3>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              Hottest Leads Right Now
+              <button class="btn-sm" style="margin-left:auto" onclick="switchSection('leads')">View All</button>
+            </h3>
+            <div id="topLeadsList" style="display:flex;flex-direction:column;gap:10px"></div>
+          </div>
+
+          <div class="card card-pad">
+            <h3>
+              <svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              1-Click Batch Operations
+            </h3>
+            <p class="muted" style="margin-bottom:12px">Select the tasks to run in sequence.</p>
+            <div style="display:grid;gap:8px;margin-bottom:14px;font-size:13px">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input id="opRebuild" type="checkbox" checked /> Rebuild all No-Site interactive prototypes</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input id="opVoices" type="checkbox" /> Upgrade all Weak-Site audits with Studio Neural Voice</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input id="opAiPolish" type="checkbox" /> AI-polish all drafted emails &amp; Call Prep (Ollama)</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input id="opFollowups" type="checkbox" checked /> Check &amp; draft due Day-3 / Day-7 follow-ups</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input id="opGmailReplies" type="checkbox" /> Check Gmail replies &amp; auto-halt opt-outs (read-only)</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input id="opGmailPush" type="checkbox" /> Push local drafts to Gmail Drafts (never sends)</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input id="opDeploy" type="checkbox" /> Publish all proof pages live to Netlify</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input id="opNotion" type="checkbox" /> Sync SQLite leads to Notion CRM</label>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn-primary" style="flex:1" onclick="runBatchOperations(this)" title="Run all checked operations sequentially">Run Selected Operations</button>
+              <a class="btn" href="/api/export/csv?phone_only=1" title="Download phone-only leads as CSV">Call List CSV</a>
+            </div>
+            <div id="batchOpLog" class="log-box hidden" style="margin-top:12px;min-height:60px;max-height:120px"></div>
+          </div>
+        </div>
+
+        <!-- CONVERSION FUNNEL ANALYTICS BY NICHE -->
+        <div class="card card-pad" style="margin-bottom:20px">
+          <h3>
+            <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Niche Conversion Funnel
+            <span class="muted" style="margin-left:auto;font-weight:500">Click any row to filter pipeline</span>
+          </h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Niche</th><th>Total</th><th>Drafted</th><th>Phone Only</th><th>Sent</th><th>Replied</th><th>Booked</th><th>Won</th><th>Stage Progress</th></tr></thead>
+              <tbody id="analyticsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <!-- LIVE CONNECTIONS & SYSTEM HEALTH -->
+          <div class="card card-pad">
+            <h3>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Live System Connections
+              <button class="btn-sm" style="margin-left:auto" onclick="refreshAll(this)" title="Re-check all local services and integrations">Refresh Status</button>
+            </h3>
+            <div class="conn-grid" id="connectionsGrid"></div>
+          </div>
+
+          <!-- LIVE INTERACTION & TELEMETRY STREAM -->
+          <div class="card card-pad">
+            <h3>
+              <svg class="ico" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              Recent Interaction Stream
+              <button class="btn-sm" style="margin-left:auto" onclick="toggleLogsDrawer()">Open Full Logs</button>
+            </h3>
+            <div id="overviewLogStream" style="display:flex;flex-direction:column;gap:7px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: 3D WEBGL EARTH TARGETING & CAMPAIGN LAUNCHER -->
+      <section id="sec-globe" class="hidden">
+        <div class="earth-grid">
+          <div class="earth-stage" id="earthStage">
+            <div class="earth-hud-tl">
+              <div class="earth-search-wrap">
+                <input id="globeSearchInput" class="earth-search-input" placeholder="Search 172,000+ cities worldwide..." oninput="onGlobeSearch(this.value)" onfocus="onGlobeSearch(this.value)" />
+                <div id="globeSearchResults" class="earth-search-results"></div>
+              </div>
+              <div class="region-bar">
+                <button class="region-btn" onclick="flyToRegion(38, -95)">Americas</button>
+                <button class="region-btn" onclick="flyToRegion(50, 4)">Europe</button>
+                <button class="region-btn" onclick="flyToRegion(25, 45)">MENA</button>
+                <button class="region-btn" onclick="flyToRegion(5, 20)">Africa</button>
+                <button class="region-btn" onclick="flyToRegion(-20, 134)">Asia-Pac</button>
+              </div>
+            </div>
+
+            <div class="earth-hud-tr">
+              <div class="earth-ctrl-group">
+                <button class="earth-ctrl-btn" onclick="window.EARTH_CTRL?.zoomBy(-0.42)" title="Zoom in">+</button>
+                <button class="earth-ctrl-btn" onclick="window.EARTH_CTRL?.zoomBy(0.42)" title="Zoom out">&minus;</button>
+                <button class="earth-ctrl-btn" onclick="window.EARTH_CTRL?.resetView()" title="Reset camera">Reset</button>
+              </div>
+              <div class="earth-ctrl-group">
+                <button id="btnGlobeSpin" class="earth-ctrl-btn active" onclick="window.EARTH_CTRL?.toggleAutoSpin(this)">Spin</button>
+                <button id="btnGlobeBorders" class="earth-ctrl-btn active" onclick="window.EARTH_CTRL?.toggleLayer('borders', this)">Borders</button>
+                <button id="btnGlobePillars" class="earth-ctrl-btn active" onclick="window.EARTH_CTRL?.toggleLayer('pillars', this)">Pillars</button>
+              </div>
+            </div>
+
+            <canvas id="earthCanvas"></canvas>
+            <div id="earthTooltip" class="earth-tooltip"></div>
+
+            <div class="earth-intel-bar" id="earthIntelBar">
+              <div style="min-width:200px;flex:1">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <strong id="intelCityTitle" style="font-size:14px">Bath, UK</strong>
+                  <span id="intelCoords" class="muted" style="font-size:11px">51.38&deg;, -2.36&deg;</span>
+                  <span id="intelGuardBadge" class="q-pill q-done">Ready</span>
+                </div>
+                <div id="intelBreakdown" class="muted" style="font-size:11.5px;margin-top:3px">Click anywhere on land or pick a pillar to inspect local market coverage.</div>
+                <div id="intelUntouched" class="niche-pills" style="margin-top:6px"></div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="earth-ctrl-btn" style="border-color:rgba(148,163,184,0.3)" onclick="filterSelectedCityLeads()">Filter Leads</button>
+                <button class="btn-green btn-sm" onclick="enqueueCurrentCity()">+ Queue City</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="launch-card">
+            <div>
+              <h3 style="font-size:17px;margin-bottom:3px">Target &amp; Campaign Launcher</h3>
+              <p class="muted">Click any landmass or search worldwide. Queue multiple cities with safe 15&ndash;30s cooldowns.</p>
+            </div>
+            <div class="field">
+              <label>Business Niche</label>
+              <input id="runNiche" placeholder="e.g. plumber, roofer, dentist, salon" value="plumber" oninput="syncNichePills();refreshSelectedCityIntel()" />
+              <div class="niche-pills" id="nichePresets">
+                <button type="button" class="niche-pill active" onclick="pickNichePreset('plumber')">plumber</button>
+                <button type="button" class="niche-pill" onclick="pickNichePreset('roofer')">roofer</button>
+                <button type="button" class="niche-pill" onclick="pickNichePreset('dentist')">dentist</button>
+                <button type="button" class="niche-pill" onclick="pickNichePreset('hvac')">hvac</button>
+                <button type="button" class="niche-pill" onclick="pickNichePreset('salon')">salon</button>
+                <button type="button" class="niche-pill" onclick="pickNichePreset('restaurant')">restaurant</button>
+                <button type="button" class="niche-pill" onclick="pickNichePreset('auto repair')">auto repair</button>
+                <button type="button" class="niche-pill" onclick="pickNichePreset('landscaping')">landscaping</button>
+              </div>
+            </div>
+            <div class="form-2col">
+              <div class="field">
+                <label>Target City</label>
+                <input id="runCity" placeholder="e.g. Bath, Asheville, Annecy" value="Bath" onchange="refreshSelectedCityIntel()" />
+              </div>
+              <div class="field">
+                <label>Country</label>
+                <input id="runCountry" placeholder="e.g. UK, USA, France, UAE" value="UK" />
+              </div>
+            </div>
+            <div class="form-2col">
+              <div class="field">
+                <label>Max Listings (1&ndash;40)</label>
+                <input id="runLimit" type="number" min="1" max="40" value="12" />
+              </div>
+              <div class="field">
+                <label>Local Ollama AI Model</label>
+                <select id="runModel"></select>
+              </div>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500">
+              <input id="runUseAi" type="checkbox" checked /> Personalize emails &amp; Call Prep with local Ollama AI
+            </label>
+            <div style="display:flex;gap:8px">
+              <button id="startRunBtn" class="btn-primary" style="flex:1;padding:10px" onclick="startProspectRun()">
+                <svg class="ico" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Start Now
+              </button>
+              <button class="btn" onclick="enqueueCurrentCity()" title="Add this city to the Safe Sequential Campaign Queue">+ Queue City</button>
+            </div>
+
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                <span class="muted" style="font-weight:600">Safe Campaign Queue <span id="queueCooldownLabel" style="color:var(--amber)"></span></span>
+                <div style="display:flex;gap:4px">
+                  <button class="btn-sm" id="btnQueuePause" onclick="controlQueue('pause')">Pause</button>
+                  <button class="btn-sm btn-danger" onclick="controlQueue('cancel')">Cancel</button>
+                  <button class="btn-sm" onclick="controlQueue('clear')">Clear</button>
+                </div>
+              </div>
+              <div id="campaignQueueList" class="queue-box">
+                <div class="muted" style="text-align:center;padding:8px">Queue empty &mdash; click pins on the Earth &amp; press &ldquo;+ Queue City&rdquo;</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="muted" style="margin-bottom:5px;font-weight:600">Live Run Output</div>
+              <div id="runLogs" class="log-box">Ready. Click any landmass on the 3D Earth or search a city to begin.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2B: VOICE STUDIO (KOKORO-82M LOCAL NEURAL) -->
+      <section id="sec-voice" class="hidden">
+        <div class="overview-grid">
+          <div class="card card-pad">
+            <h3>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              Studio Voices
+            </h3>
+            <p class="muted" style="margin-bottom:14px">Select a narrator voice for audit walkthroughs or preview any voice below.</p>
+            <div id="voiceCards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-bottom:16px"></div>
+            <div class="field" style="margin-bottom:14px">
+              <label>Speaking Speed: <strong id="voiceSpeedVal">1.00×</strong></label>
+              <input id="voiceSpeed" type="range" min="0.85" max="1.20" step="0.05" value="1.00" oninput="document.getElementById('voiceSpeedVal').textContent = Number(this.value).toFixed(2) + '×'" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn-primary" onclick="saveDefaultVoice(this)" title="Use this voice for all future weak-site audit voiceovers">Save as Default Voice</button>
+              <button onclick="regenerateAllWeakVoices(this)" title="Upgrade all existing weak-site audit pages with this natural studio voice">Upgrade All Weak-Site Audits</button>
+            </div>
+          </div>
+
+          <div class="card card-pad" style="display:flex;flex-direction:column;gap:12px">
+            <h3>
+              <svg class="ico" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Audition &amp; Script Editor
+            </h3>
+            <div class="field">
+              <label>Load Lead Script (Optional)</label>
+              <select id="voiceLeadSelect" onchange="loadLeadVoiceScript()"></select>
+            </div>
+            <div class="field">
+              <label>Spoken Audit Script</label>
+              <textarea id="voiceScript" class="draft-body" rows="7">Hi there, this is Lallo from Lallo Web Studio. I took a quick look at your website on mobile and put together this short visual audit showing the top 3 fixes that can bring in more local calls.</textarea>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn-green" onclick="previewStudioVoice(this)" title="Generate and play a live sample with the selected neural voice">Generate &amp; Audition Voice</button>
+              <button class="btn-primary" onclick="applyVoiceToSelectedLead(this)" title="Save this voiceover directly onto the selected lead's audit page">Apply to Selected Lead</button>
+            </div>
+            <div id="voicePlayerWrap" class="hidden" style="margin-top:4px;padding:12px;background:var(--row-soft);border:1px solid var(--border);border-radius:12px">
+              <div id="voiceProviderLabel" class="muted" style="margin-bottom:6px"></div>
+              <audio id="voiceAudio" controls style="width:100%"></audio>
+            </div>
+            <div style="padding:12px 14px;background:var(--row-soft);border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--muted)">
+              <strong style="color:var(--text);display:block;margin-bottom:4px">How the Script Auto-Adapts Per Lead</strong>
+              When Meridian builds a Weak-Site audit, it automatically injects that lead's real data: <strong>Business Name</strong>, <strong>Niche &amp; City</strong>, real <strong>Mobile Speed Score</strong>, the <strong>Top 3 real website issues + business cost</strong> found by Playwright, and your <strong>Sender Identity</strong> from Settings.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: LEADS PIPELINE -->
+      <section id="sec-leads" class="hidden">
+        <div class="toolbar">
+          <input id="searchInput" type="text" placeholder="Search business, city, email, phone..." oninput="renderLeads()" style="min-width:250px" />
+          <select id="groupFilter" onchange="renderLeads()">
+            <option value="">All Website Groups</option>
+            <option value="no_site">No Site (Prototype)</option>
+            <option value="weak_site">Weak Site (Audit + Voice)</option>
+            <option value="decent_site">Decent Site (Comparison)</option>
+          </select>
+          <select id="statusFilter" onchange="renderLeads()">
+            <option value="">All Lead Statuses</option>
+            <option value="drafted">Drafted</option>
+            <option value="phone_only">Phone Only</option>
+            <option value="sent">Sent</option>
+            <option value="opened_replied">Opened / Replied</option>
+            <option value="call_booked">Call Booked</option>
+            <option value="won">Won</option>
+            <option value="lost">Lost</option>
+            <option value="opted_out">Opted Out</option>
+          </select>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <colgroup>
+              <col style="width:7%" />
+              <col style="width:22%" />
+              <col style="width:10%" />
+              <col style="width:18%" />
+              <col style="width:12%" />
+              <col style="width:11%" />
+              <col style="width:10%" />
+              <col style="width:10%" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Score</th>
+                <th>Business</th>
+                <th>Group</th>
+                <th>Contact</th>
+                <th>Proof</th>
+                <th>Status</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leadsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3B: CALL MODE (FOCUSED POWER DIALER) -->
+      <section id="sec-callmode" class="hidden">
+        <div class="card card-pad" id="callModeCard" style="max-width:860px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+            <div>
+              <h3 style="margin-bottom:2px" id="callBizName">Call Queue</h3>
+              <div class="muted" id="callBizMeta">Loading calling queue...</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="muted" id="callQueuePos">0 / 0</span>
+              <button class="btn-sm" onclick="callModeStep(-1)">← Prev</button>
+              <button class="btn-sm" onclick="callModeStep(1)">Next →</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;padding:14px 16px;background:var(--row-soft);border:1px solid var(--border);border-radius:14px">
+            <a id="callPhoneLink" class="btn btn-green" style="font-size:15px;padding:10px 20px" href="#">Call Number</a>
+            <a id="callProofLink" class="btn" target="_blank">Open Proof Page ↗</a>
+            <span id="callScoreBadge"></span>
+            <span id="callGroupBadge"></span>
+          </div>
+
+          <div class="field" style="margin-bottom:14px">
+            <label>AI Call Prep Script</label>
+            <div id="callScriptBox" class="draft-body"></div>
+          </div>
+
+          <div class="field" style="margin-bottom:16px">
+            <label>Live Call Notes (saved automatically with outcome)</label>
+            <textarea id="callNotesBox" rows="3" placeholder="Spoke with owner, asked to send link on WhatsApp / call back Thursday..."></textarea>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button onclick="recordCallOutcome('no_answer', this)" title="Save note and move to next lead">No Answer → Next</button>
+            <button onclick="recordCallOutcome('voicemail', this)" title="Log voicemail, schedule callback in 2 days, move to next">Left Voicemail (+2d)</button>
+            <button class="btn-primary" onclick="recordCallOutcome('call_booked', this)" title="Mark lead as Call Booked and move to next">Call Booked</button>
+            <button class="btn-green" onclick="recordCallOutcome('won', this)" title="Mark lead as Won Client">Won Client</button>
+            <button class="btn-danger" onclick="recordCallOutcome('opted_out', this)" title="Permanently block in Do-Not-Contact">Opt Out (DNC)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: EMAIL OUTBOX -->
+      <section id="sec-drafts" class="hidden">
+        <div class="draft-grid" id="draftsGrid"></div>
+      </section>
+
+      <!-- SECTION 5: DO-NOT-CONTACT -->
+      <section id="sec-dnc" class="hidden">
+        <div class="card">
+          <div class="dnc-form">
+            <input id="dncEmail" placeholder="Email to block permanently" />
+            <input id="dncPhone" placeholder="Phone to block permanently" />
+            <input id="dncDomain" placeholder="Domain to block (e.g. site.com)" />
+            <input id="dncReason" placeholder="Reason" value="opted_out" />
+            <button class="btn-danger" onclick="addDnc(this)">Block Permanently (DNC)</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Email</th><th>Phone</th><th>Domain</th><th>Reason</th><th>Added</th></tr></thead>
+              <tbody id="dncBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: SETTINGS & INTEGRATIONS -->
+      <section id="sec-settings" class="hidden">
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>Sender Identity &amp; Profile</h3>
+            <div class="field"><label>Sender Name</label><input id="setSenderName" /></div>
+            <div class="field"><label>Business Name</label><input id="setBusinessName" /></div>
+            <div class="field"><label>Sender Email</label><input id="setSenderEmail" /></div>
+            <div class="field"><label>10-Minute Call Booking URL</label><input id="setBookingUrl" /></div>
+            <div class="field"><label>Proof Base URL (Netlify)</label><input id="setProofBaseUrl" /></div>
+            <div class="field"><label>Opt-Out Line (CAN-SPAM / GDPR)</label><input id="setOptOutLine" /></div>
+            <div class="field"><label>Follow-Up Days (comma-separated)</label><input id="setFollowUpDays" placeholder="3, 7" /></div>
+            <button class="btn-primary" onclick="saveProfileSettings(this)">Save Profile Settings</button>
+          </div>
+
+          <div class="settings-card">
+            <h3>Framer Remix Templates (VIP Mode)</h3>
+            <p class="muted">Every No-Site lead automatically gets an interactive prototype. Save Framer remix URLs below for 1-click Framer cloning per niche.</p>
+            <div class="field"><label>Plumber / Trades Remix URL</label><input id="frPlumber" placeholder="https://framer.com/projects/new?duplicate=..." /></div>
+            <div class="field"><label>Roofer / Construction Remix URL</label><input id="frRoofer" placeholder="https://framer.com/projects/new?duplicate=..." /></div>
+            <div class="field"><label>Dentist / Clinic Remix URL</label><input id="frDentist" placeholder="https://framer.com/projects/new?duplicate=..." /></div>
+            <div class="field"><label>Default / Any Niche Remix URL</label><input id="frDefault" placeholder="https://framer.com/projects/new?duplicate=..." /></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn-primary" onclick="saveFramerTemplates(this)">Save Framer Links</button>
+              <button onclick="rebuildPreviews(this)">Rebuild All Prototypes</button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>Optional Integrations (.env)</h3>
+            <p class="muted">Leave blank to keep existing keys. Everything works locally without these.</p>
+            <div class="field"><label>Netlify Site ID <span id="stNetlifySite" class="muted"></span></label><input id="envNetlifySite" placeholder="Optional" /></div>
+            <div class="field"><label>Netlify Auth Token <span id="stNetlifyToken" class="muted"></span></label><input id="envNetlifyToken" type="password" placeholder="Optional" /></div>
+            <div class="field"><label>PageSpeed API Key <span id="stPageSpeed" class="muted"></span></label><input id="envPageSpeed" type="password" placeholder="Optional" /></div>
+            <div class="field"><label>Notion API Key <span id="stNotionKey" class="muted"></span></label><input id="envNotionKey" type="password" placeholder="Optional" /></div>
+            <div class="field"><label>Notion Leads DB ID <span id="stNotionDb" class="muted"></span></label><input id="envNotionDb" placeholder="Optional" /></div>
+            <div class="field"><label>ElevenLabs API Key <span id="stEleven" class="muted"></span></label><input id="envEleven" type="password" placeholder="Optional" /></div>
+            <button class="btn-primary" onclick="saveEnvSettings(this)">Save Integration Keys</button>
+          </div>
+
+          <div class="settings-card">
+            <h3>Daily Follow-Up Schedule</h3>
+            <p class="muted">Automatically checks and drafts due follow-ups via Windows Task Scheduler at your chosen time.</p>
+            <div class="field"><label>Daily Run Time (HH:MM)</label><input id="schedTime" value="09:00" style="width:120px" /></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn-green" onclick="installWindowsSchedule(false, this)">Install Daily Schedule</button>
+              <button class="btn-danger" onclick="installWindowsSchedule(true, this)">Uninstall Schedule</button>
+            </div>
+            <div id="schedStatus" class="muted"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- CALL PREP & CUSTOM FRAMER LINK MODAL -->
+  <div class="modal-bg" id="callModal" onclick="if(event.target===this) closeCallModal()">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 id="cmTitle" style="font-size:18px;letter-spacing:-0.02em">Lead Control &amp; Call Prep</h2>
+        <button class="btn-sm" onclick="closeCallModal()">Close</button>
+      </div>
+      <div id="cmMeta" class="muted"></div>
+      <div id="cmPrep" class="draft-body"></div>
+      <div class="field">
+        <label>Attach Published Framer URL (updates proof link &amp; refreshes email draft)</label>
+        <div style="display:flex;gap:8px">
+          <input id="cmFramerUrl" placeholder="https://example.framer.website" style="flex:1" />
+          <button class="btn-green btn-sm" onclick="saveCustomProofUrl(this)">Attach Framer URL</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="cmAiBtn" class="btn-primary btn-sm" onclick="rewriteLeadWithAi(this)">Regenerate Email &amp; Call Script (Ollama AI)</button>
+        <a id="cmProofBtn" class="btn btn-sm" target="_blank">Open Proof Page ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE SYSTEM & INTERACTION DEBUGGER DRAWER -->
+  <div id="logsDrawerBg" class="logs-drawer-bg" onclick="if(event.target===this) toggleLogsDrawer(false)">
+    <div class="logs-drawer">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="dot connected"></span>
+          <div>
+            <h3 style="font-size:17px;letter-spacing:-0.02em">Live Interaction &amp; System Logs</h3>
+            <div class="muted" id="logsMetaSummary">Capturing UI clicks, API requests, runtime errors &amp; server telemetry</div>
+          </div>
+        </div>
+        <button class="btn-sm" onclick="toggleLogsDrawer(false)">Close</button>
+      </div>
+
+      <div class="logs-toolbar">
+        <div class="log-tabs" id="logFilterTabs">
+          <button class="log-tab active" onclick="setLogFilter('all', this)">All</button>
+          <button class="log-tab" onclick="setLogFilter('ui', this)">UI</button>
+          <button class="log-tab" onclick="setLogFilter('api', this)">API</button>
+          <button class="log-tab" onclick="setLogFilter('server', this)">Server</button>
+          <button class="log-tab" onclick="setLogFilter('error', this)">Errors</button>
+        </div>
+        <input id="logSearchInput" placeholder="Filter logs (e.g. /api, Bath, 500)..." oninput="renderLogsDrawer()" style="flex:1;min-width:170px;padding:6px 10px;font-size:12px" />
+        <button id="logPauseBtn" class="btn-sm" onclick="toggleLogPause()">Pause</button>
+        <button class="btn-sm" onclick="syncServerLogs(true)">Sync</button>
+        <button class="btn-sm" onclick="copyLogsJson()">Copy JSON</button>
+        <button class="btn-sm btn-danger" onclick="clearAllLogs()">Clear</button>
+      </div>
+
+      <div id="logsStream" class="logs-stream"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let STATE = { stats: {}, leads: [], drafts: [], dnc: [], profile: {}, ai: { available: false, models: [] }, framerTemplates: {}, connections: {} };
+    let MODAL_LEAD_ID = null;
+    let POLL_TIMER = null;
+
+    const SEC_TITLES = {
+      overview: "Command Overview",
+      globe: "3D Earth Targeting & Launch",
+      voice: "Voice Studio (Neural TTS)",
+      leads: "Leads Pipeline",
+      callmode: "Call Mode (Power Dialer)",
+      drafts: "Email Outbox",
+      dnc: "Do-Not-Contact",
+      settings: "Settings & Integrations",
+    };
+
+    function setLiveOp(text) {
+      const pill = document.getElementById("liveOpPill");
+      const label = document.getElementById("liveOpText");
+      if (text) {
+        label.textContent = text;
+        pill.classList.add("active");
+      } else {
+        pill.classList.remove("active");
+      }
+    }
+
+    async function withLoading(btn, opText, fn) {
+      const origHtml = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner"></span> ${esc(opText)}`;
+      }
+      setLiveOp(opText);
+      try {
+        return await fn();
+      } finally {
+        setLiveOp(null);
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+    }
+
+    /* ================= LIVE INTERACTION & SYSTEM LOGGER ================= */
+    const rawFetch = window.fetch.bind(window);
+    const CLIENT_LOGS = [];
+    let SERVER_LOGS_CACHE = [];
+    let LOG_FILTER = "all";
+    let LOG_PAUSED = false;
+    let LOGS_POLL_TIMER = null;
+    let LOG_SEQ = 1;
+
+    function fmtTime(isoOrDate) {
+      const d = isoOrDate ? new Date(isoOrDate) : new Date();
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function addLog(level, source, message, meta) {
+      if (LOG_PAUSED) return;
+      const entry = {
+        id: "c-" + (LOG_SEQ++),
+        ts: new Date().toISOString(),
+        level: level || "info",
+        source: source || "ui",
+        message: String(message || ""),
+        meta: meta || null,
+      };
+      CLIENT_LOGS.unshift(entry);
+      if (CLIENT_LOGS.length > 250) CLIENT_LOGS.pop();
+      updateHeaderLogPill(entry);
+      renderOverviewLogStream();
+      if (document.getElementById("logsDrawerBg")?.classList.contains("open")) renderLogsDrawer();
+    }
+
+    function getMergedLogs() {
+      const merged = [
+        ...CLIENT_LOGS,
+        ...SERVER_LOGS_CACHE.map((s) => ({
+          id: "s-" + s.id,
+          ts: s.ts,
+          level: s.level || "info",
+          source: s.source || "server",
+          message: s.message,
+          meta: s.meta || null,
+        })),
+      ];
+      merged.sort((a, b) => new Date(b.ts).getTime() - new Date(a.ts).getTime());
+      return merged.slice(0, 400);
+    }
+
+    function updateHeaderLogPill(latest) {
+      const merged = getMergedLogs();
+      const errCount = merged.filter((x) => x.level === "error").length;
+      const previewEl = document.getElementById("headerLogPreview");
+      const countEl = document.getElementById("headerLogCount");
+      const errEl = document.getElementById("headerErrBadge");
+      const dotEl = document.getElementById("headerLogDot");
+      if (previewEl && latest) previewEl.textContent = latest.message;
+      if (countEl) countEl.textContent = String(merged.length);
+      if (errEl) {
+        errEl.textContent = `${errCount} err`;
+        errEl.classList.toggle("visible", errCount > 0);
+      }
+      if (dotEl) {
+        dotEl.className = errCount > 0 ? "dot offline" : "dot connected";
+      }
+    }
+
+    window.fetch = async function (input, init) {
+      const url = typeof input === "string" ? input : (input && input.url) || "";
+      const method = (init && init.method) ? init.method.toUpperCase() : "GET";
+      const isLogPoll = url.startsWith("/api/logs") && method === "GET";
+      const t0 = performance.now();
+      try {
+        const res = await rawFetch(input, init);
+        const ms = Math.round(performance.now() - t0);
+        if (!isLogPoll || !res.ok) {
+          const lvl = res.status >= 500 ? "error" : res.status >= 400 ? "warn" : "info";
+          addLog(lvl, "api", `${method} ${url} (${res.status} · ${ms}ms)`, { method, url, status: res.status, durationMs: ms });
+        }
+        return res;
+      } catch (err) {
+        const ms = Math.round(performance.now() - t0);
+        addLog("error", "api", `${method} ${url} FAILED (${ms}ms): ${err?.message || err}`, { method, url, durationMs: ms });
+        throw err;
+      }
+    };
+
+    window.addEventListener("error", (ev) => {
+      addLog("error", "error", `JS Error: ${ev.message || "Unknown"}`, { file: ev.filename, line: ev.lineno });
+    });
+    window.addEventListener("unhandledrejection", (ev) => {
+      addLog("error", "error", `Unhandled Promise: ${ev.reason?.message || ev.reason || "Rejected"}`);
+    });
+
+    document.addEventListener("click", (ev) => {
+      const el = ev.target && ev.target.closest ? ev.target.closest("button, a.btn, .kpi, .nav-btn, .market-chip, .conn-item") : null;
+      if (!el || el.closest("#logsStream") || el.id === "logsToggleBtn") return;
+      const label = (el.getAttribute("title") || el.textContent || el.id || "element").replace(/\s+/g, " ").trim().slice(0, 64);
+      if (label) addLog("info", "ui", `Click: ${label}`);
+    });
+    document.addEventListener("change", (ev) => {
+      const el = ev.target;
+      if (!el || !el.matches || !el.matches("select, input[type='checkbox']")) return;
+      const idOrCls = el.id || el.className || el.tagName;
+      const val = el.type === "checkbox" ? (el.checked ? "checked" : "unchecked") : el.value;
+      addLog("info", "ui", `Changed ${idOrCls} -> ${String(val).slice(0, 48)}`);
+    });
+
+    async function syncServerLogs(showToast) {
+      try {
+        const res = await rawFetch("/api/logs");
+        if (!res.ok) return;
+        const data = await res.json();
+        SERVER_LOGS_CACHE = Array.isArray(data.serverLogs) ? data.serverLogs : [];
+        const metaEl = document.getElementById("logsMetaSummary");
+        if (metaEl) {
+          metaEl.textContent = `${CLIENT_LOGS.length} UI/API events · ${SERVER_LOGS_CACHE.length} server events · Uptime ${data.serverUptimeSec ?? 0}s`;
+        }
+        updateHeaderLogPill();
+        renderOverviewLogStream();
+        if (document.getElementById("logsDrawerBg")?.classList.contains("open")) renderLogsDrawer();
+        if (showToast) toast("Server logs synchronized.");
+      } catch {}
+    }
+
+    function toggleLogsDrawer(forceOpen) {
+      const bg = document.getElementById("logsDrawerBg");
+      const next = typeof forceOpen === "boolean" ? forceOpen : !bg.classList.contains("open");
+      bg.classList.toggle("open", next);
+      if (LOGS_POLL_TIMER) { clearInterval(LOGS_POLL_TIMER); LOGS_POLL_TIMER = null; }
+      if (next) {
+        syncServerLogs(false);
+        renderLogsDrawer();
+        LOGS_POLL_TIMER = setInterval(() => syncServerLogs(false), 2000);
+      }
+    }
+
+    function setLogFilter(filter, btn) {
+      LOG_FILTER = filter;
+      document.querySelectorAll("#logFilterTabs .log-tab").forEach((t) => t.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderLogsDrawer();
+    }
+
+    function toggleLogPause() {
+      LOG_PAUSED = !LOG_PAUSED;
+      const btn = document.getElementById("logPauseBtn");
+      if (btn) btn.textContent = LOG_PAUSED ? "Resume" : "Pause";
+    }
+
+    function renderLogsDrawer() {
+      const box = document.getElementById("logsStream");
+      if (!box) return;
+      const q = (document.getElementById("logSearchInput")?.value || "").trim().toLowerCase();
+      const rows = getMergedLogs().filter((entry) => {
+        if (LOG_FILTER === "ui" && entry.source !== "ui") return false;
+        if (LOG_FILTER === "api" && entry.source !== "api") return false;
+        if (LOG_FILTER === "server" && !["server", "http", "prospect", "ops"].includes(entry.source)) return false;
+        if (LOG_FILTER === "error" && entry.level !== "error" && entry.source !== "error") return false;
+        if (q && !`${entry.source} ${entry.level} ${entry.message} ${JSON.stringify(entry.meta || "")}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      box.innerHTML = rows.map((r) => {
+        const tagCls = r.level === "error" ? "error" : r.source;
+        const rowCls = r.level === "error" ? "lvl-error" : r.level === "warn" ? "lvl-warn" : "";
+        const metaChip = r.meta?.durationMs != null ? `<span class="muted">${r.meta.durationMs}ms</span>` : "";
+        return `
+          <div class="log-row ${rowCls}">
+            <span class="muted">${esc(fmtTime(r.ts))}</span>
+            <span class="log-tag ${esc(tagCls)}">${esc(r.source)}</span>
+            <span style="word-break:break-word">${esc(r.message)}</span>
+            <span>${metaChip}</span>
+          </div>`;
+      }).join("") || `<div class="muted" style="text-align:center;padding:30px">No logs match this filter.</div>`;
+    }
+
+    function renderOverviewLogStream() {
+      const el = document.getElementById("overviewLogStream");
+      if (!el) return;
+      const recent = getMergedLogs().slice(0, 5);
+      el.innerHTML = recent.map((r) => `
+        <div class="mini-stream-item">
+          <span class="log-tag ${esc(r.level === "error" ? "error" : r.source)}">${esc(r.source)}</span>
+          <span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.message)}</span>
+          <span class="muted" style="font-size:10.5px;flex-shrink:0">${esc(fmtTime(r.ts))}</span>
+        </div>
+      `).join("") || `<div class="muted" style="padding:12px">Waiting for first interaction...</div>`;
+    }
+
+    async function copyLogsJson() {
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), logs: getMergedLogs() }, null, 2);
+      try {
+        await navigator.clipboard.writeText(payload);
+        toast("Copied full debug logs JSON to clipboard.");
+      } catch {
+        toast("Clipboard unavailable — check browser permissions.", "warn");
+      }
+    }
+
+    async function clearAllLogs() {
+      CLIENT_LOGS.length = 0;
+      SERVER_LOGS_CACHE = [];
+      await rawFetch("/api/logs/clear", { method: "POST" }).catch(() => {});
+      updateHeaderLogPill({ message: "Logs cleared" });
+      renderOverviewLogStream();
+      renderLogsDrawer();
+      toast("All interaction & server logs cleared.");
+    }
+
+    let NOTIFS = [];
+    let TOAST_TIMER = null;
+
+    function pushNotif(msg, type = "ok") {
+      NOTIFS.unshift({ msg, type, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) });
+      if (NOTIFS.length > 20) NOTIFS.pop();
+      document.getElementById("notifDot").style.display = "block";
+      renderNotifs();
+    }
+
+    function renderNotifs() {
+      const list = document.getElementById("notifList");
+      if (!list) return;
+      list.innerHTML = NOTIFS.map(n => `
+        <div class="notif-item">
+          <div style="display:flex;align-items:center;gap:7px">
+            <span class="dot ${n.type === "err" ? "offline" : n.type === "warn" ? "optional" : "connected"}"></span>
+            <span style="flex:1">${esc(n.msg)}</span>
+          </div>
+          <div class="muted" style="font-size:10.5px;margin-top:3px;padding-left:15px">${esc(n.time)}</div>
+        </div>
+      `).join("") || `<div class="muted" style="text-align:center;padding:16px">No recent activity yet.</div>`;
+    }
+
+    function toggleNotifCenter() {
+      const pop = document.getElementById("notifPop");
+      pop.classList.toggle("open");
+      if (pop.classList.contains("open")) {
+        document.getElementById("notifDot").style.display = "none";
+        renderNotifs();
+      }
+    }
+
+    function clearNotifs() {
+      NOTIFS = [];
+      renderNotifs();
+    }
+
+    function toast(msg, type = "ok") {
+      const el = document.getElementById("toast");
+      const dotCls = type === "err" ? "offline" : type === "warn" ? "optional" : "connected";
+      el.innerHTML = `<span class="dot ${dotCls}"></span><span>${esc(msg)}</span>`;
+      el.style.display = "inline-flex";
+      pushNotif(msg, type);
+      addLog(type === "err" ? "error" : type === "warn" ? "warn" : "info", "ui", msg);
+      if (TOAST_TIMER) clearTimeout(TOAST_TIMER);
+      TOAST_TIMER = setTimeout(() => { el.style.display = "none"; }, 3800);
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function switchSection(name) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.sec === name));
+      ["overview","globe","voice","leads","callmode","drafts","dnc","settings"].forEach(id => {
+        document.getElementById("sec-" + id).classList.toggle("hidden", id !== name);
+      });
+      document.getElementById("secHeading").textContent = SEC_TITLES[name] || "Meridian";
+      addLog("info", "ui", `Navigated -> ${SEC_TITLES[name] || name}`);
+      if (name === "settings") loadSettings();
+      if (name === "voice") loadVoiceStudio();
+      if (name === "callmode") renderCallMode();
+      if (name === "globe") {
+        setTimeout(() => {
+          window.EARTH_CTRL?.resize?.();
+          window.EARTH_CTRL?.refreshMarketLayers?.();
+          refreshSelectedCityIntel();
+          renderCampaignQueue(STATE.campaignQueue || []);
+        }, 20);
+      }
+    }
+
+    /* ================= 3D EARTH HUD, SEARCH & CAMPAIGN QUEUE ================= */
+    const TARGET_CITIES = [
+      { city: "Bath", country: "UK", lat: 51.38, lon: -2.36 },
+      { city: "Guildford", country: "UK", lat: 51.24, lon: -0.57 },
+      { city: "York", country: "UK", lat: 53.96, lon: -1.08 },
+      { city: "Annecy", country: "France", lat: 45.90, lon: 6.13 },
+      { city: "Bruges", country: "Belgium", lat: 51.21, lon: 3.22 },
+      { city: "Haarlem", country: "Netherlands", lat: 52.38, lon: 4.64 },
+      { city: "Freiburg", country: "Germany", lat: 47.99, lon: 7.84 },
+      { city: "Asheville", country: "USA", lat: 35.60, lon: -82.55 },
+      { city: "Savannah", country: "USA", lat: 32.08, lon: -81.09 },
+      { city: "Bend", country: "USA", lat: 44.06, lon: -121.31 },
+      { city: "Santa Fe", country: "USA", lat: 35.69, lon: -105.94 },
+      { city: "Al Ain", country: "UAE", lat: 24.21, lon: 55.74 },
+      { city: "Ajman", country: "UAE", lat: 25.41, lon: 55.51 },
+      { city: "Al Wakrah", country: "Qatar", lat: 25.17, lon: 51.60 },
+      { city: "Casablanca", country: "Morocco", lat: 33.57, lon: -7.59 },
+      { city: "Geelong", country: "Australia", lat: -38.15, lon: 144.36 },
+    ];
+    window.TARGET_CITIES = TARGET_CITIES;
+    window.SELECTED_GEO = { city: "Bath", country: "UK", lat: 51.38, lon: -2.36 };
+    let SEARCH_DEBOUNCE = null;
+
+    function flyToRegion(lat, lon) {
+      window.EARTH_CTRL?.flyToLatLon(lat, lon, 3.05);
+    }
+
+    function pickNichePreset(niche) {
+      document.getElementById("runNiche").value = niche;
+      syncNichePills();
+      refreshSelectedCityIntel();
+    }
+
+    function syncNichePills() {
+      const cur = (document.getElementById("runNiche")?.value || "").trim().toLowerCase();
+      document.querySelectorAll("#nichePresets .niche-pill").forEach((el) => {
+        el.classList.toggle("active", el.textContent.trim().toLowerCase() === cur);
+      });
+    }
+
+    function filterSelectedCityLeads() {
+      const city = document.getElementById("runCity").value.trim();
+      jumpToLeadsFilter({ q: city });
+    }
+
+    async function selectGlobeCity(city, country, lat, lon, showToast = true) {
+      window.SELECTED_GEO = { city, country, lat, lon };
+      document.getElementById("runCity").value = city;
+      document.getElementById("runCountry").value = country;
+      document.getElementById("intelCityTitle").textContent = `${city}, ${country}`;
+      document.getElementById("intelCoords").textContent = `${Number(lat).toFixed(2)}°, ${Number(lon).toFixed(2)}°`;
+      window.EARTH_CTRL?.setTargetMarker?.(lat, lon);
+      window.EARTH_CTRL?.flyToLatLon?.(lat, lon, 2.85);
+      await refreshSelectedCityIntel();
+      if (showToast) toast(`Targeted ${city}, ${country}`);
+    }
+    window.selectGlobeCity = selectGlobeCity;
+
+    async function refreshSelectedCityIntel() {
+      const city = document.getElementById("runCity")?.value?.trim();
+      const country = document.getElementById("runCountry")?.value?.trim();
+      const niche = document.getElementById("runNiche")?.value?.trim();
+      if (!city) return;
+      document.getElementById("intelCityTitle").textContent = country ? `${city}, ${country}` : city;
+      try {
+        const res = await rawFetch(`/api/geo/city-intel?city=${encodeURIComponent(city)}&niche=${encodeURIComponent(niche || "")}`);
+        if (!res.ok) return;
+        const intel = await res.json();
+        const guardEl = document.getElementById("intelGuardBadge");
+        if (intel.scannedRecently) {
+          guardEl.className = "q-pill q-skipped";
+          guardEl.textContent = `14d Guard: ${niche} scanned`;
+        } else {
+          guardEl.className = "q-pill q-done";
+          guardEl.textContent = "Ready to Scan";
+        }
+        document.getElementById("intelBreakdown").textContent = intel.total
+          ? `${intel.total} leads saved · ${intel.no_site} No Site · ${intel.weak_site} Weak · ${intel.decent_site} Decent · ${intel.drafted} drafts`
+          : `Untapped market — zero leads saved yet in ${city}.`;
+        document.getElementById("intelUntouched").innerHTML = (intel.untouchedNiches || []).slice(0, 5).map((n) => `
+          <button type="button" class="niche-pill" style="font-size:10.5px;padding:2px 8px" onclick="pickNichePreset('${esc(n)}')">+ ${esc(n)}</button>
+        `).join("");
+      } catch {}
+    }
+    window.refreshSelectedCityIntel = refreshSelectedCityIntel;
+
+    function onGlobeSearch(q) {
+      clearTimeout(SEARCH_DEBOUNCE);
+      const box = document.getElementById("globeSearchResults");
+      const trimmed = (q || "").trim();
+      if (trimmed.length < 2) {
+        box.classList.remove("open");
+        return;
+      }
+      SEARCH_DEBOUNCE = setTimeout(async () => {
+        try {
+          const res = await rawFetch(`/api/geo/search?q=${encodeURIComponent(trimmed)}`);
+          if (!res.ok) return;
+          const data = await res.json();
+          const list = data.cities || [];
+          window.__SEARCH_RESULTS = list;
+          box.innerHTML = list.map((c, idx) => `
+            <div class="earth-search-item" onclick="pickSearchCity(${idx})">
+              <strong>${esc(c.name)}</strong>
+              <span class="muted">${esc(c.country)}</span>
+            </div>
+          `).join("") || `<div class="muted" style="padding:10px 12px">No matching city found.</div>`;
+          box.classList.add("open");
+        } catch {}
+      }, 150);
+    }
+
+    function pickSearchCity(idx) {
+      const c = (window.__SEARCH_RESULTS || [])[idx];
+      document.getElementById("globeSearchResults").classList.remove("open");
+      if (!c) return;
+      document.getElementById("globeSearchInput").value = `${c.name}, ${c.country}`;
+      selectGlobeCity(c.name, c.country, c.lat, c.lon, true);
+    }
+
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest?.(".earth-search-wrap")) {
+        document.getElementById("globeSearchResults")?.classList.remove("open");
+      }
+    });
+
+    function renderCampaignQueue(queue, cooldownSec = 0, paused = false) {
+      const listEl = document.getElementById("campaignQueueList");
+      const cdEl = document.getElementById("queueCooldownLabel");
+      const pauseBtn = document.getElementById("btnQueuePause");
+      if (cdEl) cdEl.textContent = paused ? "· PAUSED" : cooldownSec > 0 ? `· Cooldown ${cooldownSec}s` : "";
+      if (pauseBtn) {
+        pauseBtn.textContent = paused ? "Resume" : "Pause";
+        pauseBtn.onclick = () => controlQueue(paused ? "resume" : "pause");
+      }
+      if (!listEl) return;
+      if (!queue || !queue.length) {
+        listEl.innerHTML = `<div class="muted" style="text-align:center;padding:8px">Queue empty &mdash; click pins on the Earth &amp; press &ldquo;+ Queue City&rdquo;</div>`;
+        return;
+      }
+      listEl.innerHTML = queue.map((q) => `
+        <div class="queue-item">
+          <div style="min-width:0">
+            <strong style="font-size:12px">${esc(q.city)}, ${esc(q.country)}</strong>
+            <div class="muted" style="font-size:10.5px">${esc(q.niche)} · max ${q.limit}${q.reason ? ` · ${esc(q.reason)}` : ""}</div>
+          </div>
+          <span class="q-pill q-${esc(q.status)}">${esc(q.status)}</span>
+        </div>
+      `).join("");
+    }
+
+    async function enqueueCurrentCity() {
+      const niche = document.getElementById("runNiche").value.trim();
+      const city = document.getElementById("runCity").value.trim();
+      const country = document.getElementById("runCountry").value.trim();
+      if (!niche || !city || !country) { toast("Enter niche, city, and country first.", "warn"); return; }
+      const res = await fetch("/api/queue/enqueue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          niche,
+          city,
+          country,
+          lat: window.SELECTED_GEO?.lat,
+          lon: window.SELECTED_GEO?.lon,
+          limit: Number(document.getElementById("runLimit").value || 12),
+          useLocalAi: document.getElementById("runUseAi").checked,
+          aiModel: document.getElementById("runModel").value,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { toast(data.error || "Failed to enqueue.", "err"); return; }
+      STATE.campaignQueue = data.campaignQueue || [];
+      renderCampaignQueue(STATE.campaignQueue);
+      const item = (data.added || [])[0];
+      if (item?.status === "skipped") toast(`${city} (${niche}) skipped by 14-day duplicate guard.`, "warn");
+      else toast(`Queued ${city}, ${country} (${niche}).`);
+      startPollingRun();
+    }
+
+    async function controlQueue(action) {
+      const res = await fetch("/api/queue/control", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action }),
+      });
+      const data = await res.json();
+      STATE.campaignQueue = data.campaignQueue || [];
+      renderCampaignQueue(STATE.campaignQueue, 0, Boolean(data.queuePaused));
+      toast(`Queue ${action} applied.`);
+    }
+
+    /* ================= DATA & RENDERING ================= */
+    async function refreshAll(btn) {
+      await withLoading(btn, "Checking connections...", async () => {
+        await loadData();
+        toast("System status refreshed.");
+      });
+    }
+
+    async function loadData() {
+      const res = await fetch("/api/overview");
+      STATE = await res.json();
+      document.getElementById("profileLabel").textContent =
+        `${STATE.profile.senderName} · ${STATE.profile.businessName}`;
+
+      const aiBadge = document.getElementById("aiBadge");
+      const modelSel = document.getElementById("runModel");
+      if (STATE.ai?.available) {
+        aiBadge.className = "ai-pill on";
+        aiBadge.innerHTML = `<span class="dot connected"></span> Ollama Ready (${STATE.ai.models.length} models)`;
+        const prev = modelSel.value;
+        modelSel.innerHTML = (STATE.ai.models.length ? STATE.ai.models : ["qwen2.5:1.5b"])
+          .map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+        if (prev && STATE.ai.models.includes(prev)) modelSel.value = prev;
+        else if (STATE.ai.models.includes("qwen2.5:1.5b")) modelSel.value = "qwen2.5:1.5b";
+      } else {
+        aiBadge.className = "ai-pill off";
+        aiBadge.innerHTML = `<span class="dot offline"></span> Ollama Offline`;
+        modelSel.innerHTML = `<option value="qwen2.5:1.5b">qwen2.5:1.5b (offline)</option>`;
+      }
+
+      document.getElementById("navLeadCount").textContent = STATE.leads.length;
+      document.getElementById("navCallCount").textContent = getCallQueue().length;
+      document.getElementById("navDraftCount").textContent = STATE.drafts.length;
+      document.getElementById("navDncCount").textContent = STATE.dnc.length;
+
+      renderOverviewHero();
+      renderKpis();
+      renderTopLeads();
+      renderAnalytics();
+      renderConnections();
+      renderOverviewLogStream();
+      renderLeads();
+      renderCallMode();
+      renderDrafts();
+      renderDnc();
+      renderCampaignQueue(STATE.campaignQueue || []);
+      window.EARTH_CTRL?.refreshMarketLayers?.();
+      refreshSelectedCityIntel();
+
+      if (STATE.activeRun?.running || (STATE.campaignQueue || []).some((q) => q.status === "queued" || q.status === "running" || q.status === "cooldown")) {
+        startPollingRun();
+      }
+    }
+
+    function jumpToLeadsFilter(opts = {}) {
+      document.getElementById("searchInput").value = opts.q || "";
+      document.getElementById("groupFilter").value = opts.group || "";
+      document.getElementById("statusFilter").value = opts.status || "";
+      renderLeads();
+      switchSection("leads");
+    }
+
+    function jumpToLeadCall(id) {
+      const q = getCallQueue();
+      const idx = q.findIndex((l) => l.id === id);
+      if (idx >= 0) CALL_INDEX = idx;
+      switchSection("callmode");
+    }
+
+    function renderOverviewHero() {
+      const leads = STATE.leads || [];
+      const s = STATE.stats || {};
+      const total = leads.length;
+      const withProof = leads.filter((l) => Boolean(l.local_proof_url || l.proof_link)).length;
+      const contactable = leads.filter((l) => Boolean(l.email || l.phone)).length;
+      const proofPct = total ? Math.round((withProof / total) * 100) : 0;
+      const reachPct = total ? Math.round((contactable / total) * 100) : 0;
+
+      const cities = new Map();
+      for (const l of leads) {
+        if (!l.city) continue;
+        cities.set(l.city, (cities.get(l.city) || 0) + 1);
+      }
+      const uniqueCities = Array.from(cities.entries()).sort((a, b) => b[1] - a[1]);
+
+      const running = Boolean(STATE.activeRun?.running);
+      document.getElementById("heroPulseLabel").textContent = running ? `Prospecting: ${STATE.activeRun.label}` : "Pipeline Live";
+      document.getElementById("heroHeadline").textContent = total
+        ? `${total} Active Prospects Across ${uniqueCities.length || 1} Market${uniqueCities.length === 1 ? "" : "s"}`
+        : "Ready to Discover High-Intent Local Businesses";
+      document.getElementById("heroSummary").textContent = total
+        ? `${s.drafted ?? 0} email drafts ready for review, ${getCallQueue().length} phone-verified businesses queued for Call Mode, and ${s.due_followups ?? 0} follow-ups due today.`
+        : "Pick any city on the 3D Earth or type a target location to build live previews, audits, and outreach drafts.";
+
+      document.getElementById("heroMarketChips").innerHTML = uniqueCities.slice(0, 6).map(([city, count]) => `
+        <button class="market-chip" onclick="jumpToLeadsFilter({ q: '${esc(city)}' })" title="Filter Leads Pipeline by ${esc(city)}">
+          <span class="dot connected" style="width:6px;height:6px"></span>
+          <span>${esc(city)}</span>
+          <span class="muted">${count}</span>
+        </button>
+      `).join("") || `<span class="muted">No markets scanned yet</span>`;
+
+      const circ = 150.8;
+      document.getElementById("ringProofs").style.strokeDashoffset = String(circ - (circ * proofPct) / 100);
+      document.getElementById("ringProofsPct").textContent = `${proofPct}%`;
+      document.getElementById("ringReach").style.strokeDashoffset = String(circ - (circ * reachPct) / 100);
+      document.getElementById("ringReachPct").textContent = `${reachPct}%`;
+
+      const noPct = total ? (Number(s.no_site || 0) / total) * 100 : 0;
+      const weakPct = total ? (Number(s.weak_site || 0) / total) * 100 : 0;
+      const decPct = total ? (Number(s.decent_site || 0) / total) * 100 : 0;
+      document.getElementById("mixNoSite").style.width = `${noPct.toFixed(1)}%`;
+      document.getElementById("mixWeakSite").style.width = `${weakPct.toFixed(1)}%`;
+      document.getElementById("mixDecentSite").style.width = `${decPct.toFixed(1)}%`;
+      document.getElementById("heroMixTotal").textContent = `${total} total`;
+      document.getElementById("heroMixLegend").innerHTML = `
+        <span><strong style="color:#d8b4fe">${s.no_site ?? 0}</strong> No Site</span>
+        <span><strong style="color:#fca5a5">${s.weak_site ?? 0}</strong> Weak Site</span>
+        <span><strong style="color:#7cc4ff">${s.decent_site ?? 0}</strong> Decent Site</span>
+      `;
+    }
+
+    function renderConnections() {
+      const entries = Object.values(STATE.connections || {});
+      document.getElementById("connectionsGrid").innerHTML = entries.map(c => `
+        <div class="conn-item" onclick="switchSection('settings')" title="Click to configure ${esc(c.label)} in Settings">
+          <div class="conn-left">
+            <span class="dot ${esc(c.state)}"></span>
+            <div style="min-width:0">
+              <div class="conn-title">${esc(c.label)}</div>
+              <div class="conn-sub">${esc(c.detail)}</div>
+            </div>
+          </div>
+          <span class="muted" style="font-weight:600;text-transform:uppercase;font-size:10px">${esc(c.state)}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderKpis() {
+      const s = STATE.stats;
+      const total = Math.max(1, Number(s.total ?? 0));
+      const items = [
+        { label: "Total Leads", val: s.total ?? 0, color: "#0a84ff", pct: 100, act: "jumpToLeadsFilter({})" },
+        { label: "No Site", val: s.no_site ?? 0, color: "#bf5af2", pct: Math.round(((s.no_site ?? 0) / total) * 100), act: "jumpToLeadsFilter({ group: 'no_site' })" },
+        { label: "Weak Site", val: s.weak_site ?? 0, color: "#ff453a", pct: Math.round(((s.weak_site ?? 0) / total) * 100), act: "jumpToLeadsFilter({ group: 'weak_site' })" },
+        { label: "Decent Site", val: s.decent_site ?? 0, color: "#38bdf8", pct: Math.round(((s.decent_site ?? 0) / total) * 100), act: "jumpToLeadsFilter({ group: 'decent_site' })" },
+        { label: "Drafts Ready", val: s.drafted ?? 0, color: "#30d158", pct: Math.round(((s.drafted ?? 0) / total) * 100), act: "switchSection('drafts')" },
+        { label: "Phone Only", val: s.phone_only ?? 0, color: "#ff9f0a", pct: Math.round(((s.phone_only ?? 0) / total) * 100), act: "switchSection('callmode')" },
+        { label: "Sent", val: s.sent ?? 0, color: "#0a84ff", pct: Math.round(((s.sent ?? 0) / total) * 100), act: "jumpToLeadsFilter({ status: 'sent' })" },
+        { label: "Due Follow-Ups", val: s.due_followups ?? 0, color: "#ff453a", pct: Math.min(100, (s.due_followups ?? 0) * 15), act: "jumpToLeadsFilter({ status: 'sent' })" },
+      ];
+      document.getElementById("kpis").innerHTML = items.map(k => `
+        <div class="kpi" style="--kpi-accent:${k.color}" onclick="${k.act}" title="Click to inspect ${esc(k.label)}">
+          <div class="kpi-top">
+            <div class="label">${esc(k.label)}</div>
+            <div class="pct">${k.pct}%</div>
+          </div>
+          <div class="num">${k.val}</div>
+          <div class="kpi-bar"><span style="width:${k.pct}%"></span></div>
+        </div>
+      `).join("");
+    }
+
+    function scoreBadge(score) {
+      const s = Number(score ?? 50);
+      const cls = s >= 78 ? "score-hot" : s >= 62 ? "score-warm" : "score-std";
+      return `<span class="score-pill ${cls}" title="Opportunity Score ${s}/100">${s}</span>`;
+    }
+
+    function renderTopLeads() {
+      const top = STATE.leads.slice(0, 5);
+      document.getElementById("topLeadsList").innerHTML = top.map(l => {
+        const isFramer = l.proof_link && l.proof_link.includes("framer.website");
+        const proofHref = isFramer ? l.proof_link : l.local_proof_url;
+        return `
+        <div class="lead-spot-card">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            ${scoreBadge(l.opportunity_score)}
+            <div style="min-width:0">
+              <strong style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(l.business_name)}</strong>
+              <div class="muted">${esc(l.niche)} · ${esc(l.city)} · <span class="pill ${esc(l.group_type)}" style="padding:1px 6px;font-size:9.5px">${esc(l.group_type.replace("_"," "))}</span></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0">
+            ${proofHref ? `<a class="btn btn-sm" href="${esc(proofHref)}" target="_blank" title="Open live proof page">Proof ↗</a>` : ""}
+            ${l.phone ? `<button class="btn-sm btn-green" onclick="jumpToLeadCall(${l.id})" title="Dial in Call Mode">Call</button>` : ""}
+            <button class="btn-sm" onclick="openCallModal(${l.id})" title="View call script or attach a Framer link">Prep</button>
+          </div>
+        </div>`;
+      }).join("") || `<div class="muted">No leads yet — pick a city on the 3D Earth!</div>`;
+    }
+
+    function renderLeads() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const grp = document.getElementById("groupFilter").value;
+      const st = document.getElementById("statusFilter").value;
+
+      const filtered = STATE.leads.filter(l => {
+        if (grp && l.group_type !== grp) return false;
+        if (st && l.status !== st) return false;
+        if (q && ![l.business_name, l.city, l.niche, l.email, l.phone].join(" ").toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const statuses = ["discovered","phone_only","drafted","sent","opened_replied","call_booked","won","lost","opted_out"];
+      document.getElementById("leadsBody").innerHTML = filtered.map(l => {
+        const isFramer = l.proof_link && l.proof_link.includes("framer.website");
+        const proofHref = isFramer ? l.proof_link : l.local_proof_url;
+        return `
+        <tr>
+          <td>${scoreBadge(l.opportunity_score)}</td>
+          <td>
+            <strong style="font-size:13px">${esc(l.business_name)}</strong>
+            <div class="muted">${esc(l.niche)} · ${esc(l.city)}${l.rating ? ` · ★${l.rating}` : ""}</div>
+            ${l.website ? `<div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><a class="link" href="${esc(l.website)}" target="_blank">${esc(l.website.replace(/^https?:\/\/(www\.)?/,""))}</a></div>` : ""}
+          </td>
+          <td><span class="pill ${esc(l.group_type)}">${esc(l.group_type.replace("_"," "))}</span></td>
+          <td>
+            <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${l.email ? `<a class="link" href="mailto:${esc(l.email)}">${esc(l.email)}</a>` : `<span class="muted">Phone only</span>`}</div>
+            <div class="muted">${esc(l.phone)}</div>
+          </td>
+          <td>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              ${proofHref ? `<a class="btn btn-sm" href="${esc(proofHref)}" target="_blank" title="Open ${isFramer ? "Framer" : "local"} proof page">${isFramer ? "Framer ↗" : "Proof ↗"}</a>` : `<span class="muted">—</span>`}
+              ${l.group_type === "no_site" ? `<button class="btn-sm" onclick="openFramerHandoff(${l.id})" title="Copy business details & open your saved Framer Remix template">Remix</button>` : ""}
+            </div>
+          </td>
+          <td>
+            <select class="status-sel" onchange="updateLead(${l.id}, { status: this.value })" title="Change lead pipeline status">
+              ${statuses.map(s => `<option value="${s}" ${l.status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+            <div class="muted" style="margin-top:3px">FU ${l.follow_up_count}/2</div>
+          </td>
+          <td>
+            <textarea class="notes-input" placeholder="Call notes..." onblur="updateLead(${l.id}, { call_notes: this.value })">${esc(l.call_notes)}</textarea>
+          </td>
+          <td>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <button class="btn-sm" onclick="openCallModal(${l.id})" title="Open Call Prep script & Framer URL attacher">Call Prep</button>
+              ${l.status === "drafted" ? `<button class="btn-sm btn-primary" onclick="markSent(${l.id}, this)" title="Mark email sent & auto-schedule Day-3 follow-up">Mark Sent</button>` : ""}
+              ${l.status !== "opted_out" ? `<button class="btn-sm btn-danger" onclick="optOut(${l.id}, this)" title="Add to Do-Not-Contact forever">Opt Out</button>` : ""}
+            </div>
+          </td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="8" class="muted" style="text-align:center;padding:30px">No leads match this filter.</td></tr>`;
+    }
+
+    function renderDrafts() {
+      document.getElementById("draftsGrid").innerHTML = STATE.drafts.map((d, i) => `
+        <div class="draft-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong>${esc(d.business)}</strong>
+            <span class="muted">${esc(d.step)} · ${d.wordCount} words</span>
+          </div>
+          <div class="muted"><strong>To:</strong> ${esc(d.to)}</div>
+          <input id="dsubj-${i}" value="${esc(d.subject)}" style="width:100%" title="Edit email subject (4-7 words recommended)" />
+          <textarea id="dbody-${i}" class="draft-body" rows="8" title="Edit email body (<120 words recommended)">${esc(d.body)}</textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-sm btn-green" onclick="saveDraftEdit(${i}, this)" title="Save your edits to disk">Save Edits</button>
+            <button class="btn-sm btn-primary" onclick="copyDraft(${i})" title="Copy subject and body to clipboard">Copy Email</button>
+            <a class="btn btn-sm" href="mailto:${encodeURIComponent(d.to)}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}" title="Open this draft in your default email app">Open Mail App</a>
+            <button class="btn-sm" onclick="markSent(${d.leadId}, this)" title="Mark as sent & schedule Day-3 follow-up">Mark Sent</button>
+          </div>
+        </div>
+      `).join("") || `<div class="muted">No email drafts in outbox yet.</div>`;
+    }
+
+    function renderDnc() {
+      document.getElementById("dncBody").innerHTML = STATE.dnc.map(d => `
+        <tr><td>${esc(d.email)}</td><td>${esc(d.phone)}</td><td>${esc(d.domain)}</td><td>${esc(d.reason)}</td><td class="muted">${esc(d.created_at)}</td></tr>
+      `).join("") || `<tr><td colspan="5" class="muted" style="text-align:center;padding:24px">No Do-Not-Contact entries yet.</td></tr>`;
+    }
+
+    async function loadSettings() {
+      const res = await fetch("/api/settings");
+      const data = await res.json();
+      const p = data.profile;
+      document.getElementById("setSenderName").value = p.senderName || "";
+      document.getElementById("setBusinessName").value = p.businessName || "";
+      document.getElementById("setSenderEmail").value = p.senderEmail || "";
+      document.getElementById("setBookingUrl").value = p.bookingUrl || "";
+      document.getElementById("setProofBaseUrl").value = p.proofBaseUrl || "";
+      document.getElementById("setOptOutLine").value = p.optOutLine || "";
+      document.getElementById("setFollowUpDays").value = (p.followUpDays || [3, 7]).join(", ");
+
+      const map = [
+        ["NETLIFY_SITE_ID", "stNetlifySite"],
+        ["NETLIFY_AUTH_TOKEN", "stNetlifyToken"],
+        ["PAGESPEED_API_KEY", "stPageSpeed"],
+        ["NOTION_API_KEY", "stNotionKey"],
+        ["NOTION_LEADS_DB_ID", "stNotionDb"],
+        ["ELEVENLABS_API_KEY", "stEleven"],
+      ];
+      for (const [key, elId] of map) {
+        const info = data.integrations?.[key];
+        document.getElementById(elId).textContent = info?.configured ? `(${info.preview})` : "(not set)";
+      }
+      const ft = data.framerTemplates || {};
+      document.getElementById("frPlumber").value = ft.plumber || "";
+      document.getElementById("frRoofer").value = ft.roofer || "";
+      document.getElementById("frDentist").value = ft.dentist || "";
+      document.getElementById("frDefault").value = ft.default || "";
+    }
+
+    async function saveProfileSettings(btn) {
+      await withLoading(btn, "Saving profile...", async () => {
+        const days = document.getElementById("setFollowUpDays").value.split(",").map(s => Number(s.trim())).filter(n => n > 0);
+        await fetch("/api/settings", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            profile: {
+              senderName: document.getElementById("setSenderName").value,
+              businessName: document.getElementById("setBusinessName").value,
+              senderEmail: document.getElementById("setSenderEmail").value,
+              bookingUrl: document.getElementById("setBookingUrl").value,
+              proofBaseUrl: document.getElementById("setProofBaseUrl").value,
+              optOutLine: document.getElementById("setOptOutLine").value,
+              followUpDays: days.length ? days : [3, 7],
+            },
+          }),
+        });
+        toast("Profile settings saved.");
+        await loadData();
+      });
+    }
+
+    async function saveFramerTemplates(btn) {
+      await withLoading(btn, "Saving Framer links...", async () => {
+        await fetch("/api/settings", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            framerTemplates: {
+              plumber: document.getElementById("frPlumber").value.trim(),
+              roofer: document.getElementById("frRoofer").value.trim(),
+              dentist: document.getElementById("frDentist").value.trim(),
+              default: document.getElementById("frDefault").value.trim(),
+            },
+          }),
+        });
+        toast("Framer Remix links saved.");
+        await loadData();
+      });
+    }
+
+    async function rebuildPreviews(btn) {
+      await withLoading(btn, "Rebuilding prototypes...", async () => {
+        const res = await fetch("/api/proofs/rebuild-previews", { method: "POST" });
+        const data = await res.json();
+        toast(`Rebuilt ${data.rebuilt ?? 0} interactive prototypes.`);
+        await loadData();
+      });
+    }
+
+    function openFramerHandoff(id) {
+      const l = STATE.leads.find(x => x.id === id);
+      if (!l) return;
+      const ft = STATE.framerTemplates || {};
+      const remixUrl = ft[l.niche.toLowerCase()] || ft.default || "";
+      const fillSheet = [
+        `BUSINESS: ${l.business_name}`,
+        `HEADLINE: Trusted ${l.niche} in ${l.city}`,
+        `PHONE: ${l.phone}`,
+        `ADDRESS: ${l.address || l.city}`,
+        `RATING: ${l.rating ? `${l.rating} stars (${l.review_count || 0} reviews)` : "Local business"}`,
+        `LABEL: Concept preview made for ${l.business_name}`,
+      ].join("\n");
+      navigator.clipboard.writeText(fillSheet);
+      if (remixUrl) { window.open(remixUrl, "_blank"); toast("Copied Framer Fill Sheet & opened Remix!"); }
+      else toast("Copied Framer Fill Sheet (save a Remix URL in Settings to auto-open Framer).");
+    }
+
+    async function saveEnvSettings(btn) {
+      await withLoading(btn, "Saving keys...", async () => {
+        const env = {};
+        const pairs = [
+          ["NETLIFY_SITE_ID", "envNetlifySite"],
+          ["NETLIFY_AUTH_TOKEN", "envNetlifyToken"],
+          ["PAGESPEED_API_KEY", "envPageSpeed"],
+          ["NOTION_API_KEY", "envNotionKey"],
+          ["NOTION_LEADS_DB_ID", "envNotionDb"],
+          ["ELEVENLABS_API_KEY", "envEleven"],
+        ];
+        for (const [k, id] of pairs) { const v = document.getElementById(id).value.trim(); if (v) env[k] = v; }
+        await fetch("/api/settings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ env }) });
+        for (const [, id] of pairs) document.getElementById(id).value = "";
+        toast("Integration keys saved.");
+        await loadSettings();
+        await loadData();
+      });
+    }
+
+    async function installWindowsSchedule(uninstall, btn) {
+      await withLoading(btn, uninstall ? "Removing schedule..." : "Installing schedule...", async () => {
+        const time = document.getElementById("schedTime").value.trim() || "09:00";
+        const res = await fetch("/api/schedule/windows", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ time, uninstall }),
+        });
+        const data = await res.json();
+        document.getElementById("schedStatus").textContent = data.output || data.error || "";
+        toast(data.ok ? (uninstall ? "Schedule removed." : `Daily ${time} schedule installed.`) : "Schedule failed.");
+        await loadData();
+      });
+    }
+
+    async function saveDraftEdit(idx, btn) {
+      await withLoading(btn, "Saving...", async () => {
+        const d = STATE.drafts[idx];
+        const subject = document.getElementById(`dsubj-${idx}`).value;
+        const body = document.getElementById(`dbody-${idx}`).value;
+        const res = await fetch("/api/drafts/save", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ batch: d.batch, file: d.file, subject, body }),
+        });
+        if (res.ok) { d.subject = subject; d.body = body; toast("Draft saved."); await loadData(); }
+      });
+    }
+
+    function openCallModal(id) {
+      const lead = STATE.leads.find(l => l.id === id);
+      if (!lead) return;
+      MODAL_LEAD_ID = id;
+      document.getElementById("cmTitle").textContent = `Lead Control — ${lead.business_name}`;
+      document.getElementById("cmMeta").textContent = `${lead.phone || "No phone"} · ${lead.city}, ${lead.country} · Score ${lead.opportunity_score}/100`;
+      document.getElementById("cmPrep").textContent = lead.call_prep || `• Opener: "Hi, I noticed ${lead.business_name} in ${lead.city} and built a quick proof page for you."\n• Hook: ${lead.visible_problem || "No dedicated website linked on Google Maps."}\n• Close: "Worth a quick 10-minute chat this week?"`;
+      document.getElementById("cmFramerUrl").value = lead.proof_link && lead.proof_link.includes("framer.website") ? lead.proof_link : "";
+      const pb = document.getElementById("cmProofBtn");
+      const href = lead.proof_link && lead.proof_link.includes("framer.website") ? lead.proof_link : lead.local_proof_url;
+      if (href) { pb.href = href; pb.style.display = "inline-flex"; }
+      else pb.style.display = "none";
+      document.getElementById("callModal").style.display = "flex";
+    }
+
+    function closeCallModal() { document.getElementById("callModal").style.display = "none"; MODAL_LEAD_ID = null; }
+
+    async function saveCustomProofUrl(btn) {
+      if (!MODAL_LEAD_ID) return;
+      const url = document.getElementById("cmFramerUrl").value.trim();
+      if (!/^https?:\/\//i.test(url)) { toast("Enter a valid https:// Framer URL."); return; }
+      await withLoading(btn, "Attaching URL...", async () => {
+        const res = await fetch(`/api/leads/${MODAL_LEAD_ID}/proof-url`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url }),
+        });
+        if (res.ok) {
+          toast("Framer URL attached & email draft refreshed!");
+          document.getElementById("cmProofBtn").href = url;
+          await loadData();
+        } else toast("Failed to attach URL.");
+      });
+    }
+
+    async function rewriteLeadWithAi(btn) {
+      if (!MODAL_LEAD_ID) return;
+      await withLoading(btn, "Running Ollama AI...", async () => {
+        const model = document.getElementById("runModel").value;
+        const res = await fetch(`/api/leads/${MODAL_LEAD_ID}/ai-rewrite`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model }),
+        });
+        const data = await res.json();
+        document.getElementById("cmPrep").textContent = data.callPrep || "";
+        toast(data.usedAi ? `Rewritten with ${model}` : "Updated Call Prep.");
+        await loadData();
+      });
+    }
+
+    async function startProspectRun() {
+      const payload = {
+        niche: document.getElementById("runNiche").value,
+        city: document.getElementById("runCity").value,
+        country: document.getElementById("runCountry").value,
+        limit: Number(document.getElementById("runLimit").value || 12),
+        useLocalAi: document.getElementById("runUseAi").checked,
+        aiModel: document.getElementById("runModel").value,
+      };
+      const res = await fetch("/api/runs/start", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) { toast(data.error || "Could not start run."); return; }
+      toast(`Started run: ${data.label}`);
+      startPollingRun();
+    }
+
+    function startPollingRun() {
+      const logBox = document.getElementById("runLogs");
+      const btn = document.getElementById("startRunBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> Running Prospecting Pipeline...`;
+      setLiveOp("Prospecting run in progress...");
+      if (POLL_TIMER) clearInterval(POLL_TIMER);
+      POLL_TIMER = setInterval(async () => {
+        const res = await rawFetch("/api/runs/status");
+        const st = await res.json();
+        logBox.textContent = (st.logs || []).join("\n");
+        logBox.scrollTop = logBox.scrollHeight;
+        STATE.campaignQueue = st.campaignQueue || [];
+        renderCampaignQueue(STATE.campaignQueue, st.cooldownRemainingSec || 0, Boolean(st.queuePaused));
+        const busy = Boolean(st.running || st.queueWorking);
+        if (!busy) {
+          clearInterval(POLL_TIMER); POLL_TIMER = null;
+          setLiveOp(null);
+          btn.disabled = false;
+          btn.innerHTML = `<svg class="ico" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Start Now`;
+          loadData();
+        }
+      }, 2000);
+    }
+
+    function copyDraft(idx) {
+      const subject = document.getElementById(`dsubj-${idx}`)?.value ?? STATE.drafts[idx].subject;
+      const body = document.getElementById(`dbody-${idx}`)?.value ?? STATE.drafts[idx].body;
+      navigator.clipboard.writeText(`Subject: ${subject}\n\n${body}`);
+      toast("Copied email to clipboard.");
+    }
+
+    async function updateLead(id, patch) {
+      setLiveOp("Saving lead...");
+      try {
+        await fetch(`/api/leads/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch) });
+        toast("Saved.");
+        await loadData();
+      } finally { setLiveOp(null); }
+    }
+
+    async function markSent(id, btn) {
+      await withLoading(btn, "Updating...", async () => {
+        await fetch(`/api/leads/${id}/mark-sent`, { method: "POST" });
+        toast("Marked sent & scheduled Day-3 follow-up.");
+        await loadData();
+      });
+    }
+
+    async function optOut(id, btn) {
+      await withLoading(btn, "Blocking...", async () => {
+        await fetch(`/api/leads/${id}/opt-out`, { method: "POST" });
+        toast("Opted out & added to Do-Not-Contact.");
+        await loadData();
+      });
+    }
+
+    async function addDnc(btn) {
+      await withLoading(btn, "Blocking...", async () => {
+        const payload = {
+          email: document.getElementById("dncEmail").value,
+          phone: document.getElementById("dncPhone").value,
+          domain: document.getElementById("dncDomain").value,
+          reason: document.getElementById("dncReason").value,
+        };
+        const res = await fetch("/api/dnc", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        if (res.ok) {
+          ["dncEmail","dncPhone","dncDomain"].forEach(id => document.getElementById(id).value = "");
+          toast("Added to Do-Not-Contact.");
+          await loadData();
+        } else toast("Enter at least one email, phone, or domain.");
+      });
+    }
+
+    async function runFollowups(btn) {
+      await withLoading(btn, "Checking follow-ups...", async () => {
+        const res = await fetch("/api/followups/run", { method: "POST" });
+        const data = await res.json();
+        toast(`Follow-ups: ${data.dueCount} due, ${data.draftsCreated} drafts created.`);
+        await loadData();
+      });
+    }
+
+    async function syncNotion(btn) {
+      await withLoading(btn, "Syncing Notion...", async () => {
+        const res = await fetch("/api/sync-notion", { method: "POST" });
+        const data = await res.json();
+        toast(data.skipped ? data.reason : `Synced ${data.synced} leads to Notion.`);
+      });
+    }
+
+    async function deployNetlify(btn) {
+      await withLoading(btn, "Deploying to Netlify...", async () => {
+        const res = await fetch("/api/deploy", { method: "POST" });
+        const data = await res.json();
+        toast(data.ok ? `Deployed: ${data.deployedUrl || "success"}` : (data.output || "Add Netlify Auth Token in Settings first."), data.ok ? "ok" : "warn");
+      });
+    }
+
+    /* ================= VOICE STUDIO ================= */
+    let VOICE_CATALOG = [];
+    let SELECTED_VOICE = "bm_george";
+
+    async function loadVoiceStudio() {
+      const res = await fetch("/api/voice/catalog");
+      const data = await res.json();
+      VOICE_CATALOG = data.voices || [];
+      SELECTED_VOICE = data.defaultVoice || "bm_george";
+      renderVoiceCards();
+
+      const sel = document.getElementById("voiceLeadSelect");
+      const weakAndAll = STATE.leads || [];
+      sel.innerHTML = `<option value="">Custom sample script</option>` + weakAndAll
+        .map(l => `<option value="${l.id}">${esc(l.business_name)} (${esc(l.city)} · ${esc(l.group_type)})</option>`)
+        .join("");
+    }
+
+    function renderVoiceCards() {
+      document.getElementById("voiceCards").innerHTML = VOICE_CATALOG.map(v => {
+        const active = v.id === SELECTED_VOICE;
+        return `
+          <div onclick="SELECTED_VOICE='${esc(v.id)}';renderVoiceCards()" style="cursor:pointer;padding:12px;border-radius:12px;background:var(--row-soft);border:2px solid ${active ? "var(--accent)" : "var(--border)"};transition:all .15s;display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:13.5px">${esc(v.name)}</strong>
+              <span class="muted" style="font-size:10px;font-weight:700">${esc(v.gender)}</span>
+            </div>
+            <div class="muted">${esc(v.accent)}</div>
+            <div class="muted" style="font-size:11px;color:var(--accent)">${esc(v.style)}</div>
+            <button class="btn-sm" style="margin-top:6px;width:100%" onclick="event.stopPropagation();quickSampleVoice('${esc(v.id)}', this)" title="Hear a short sample of ${esc(v.name)}">▶ Preview ${esc(v.name)}</button>
+          </div>`;
+      }).join("");
+    }
+
+    async function quickSampleVoice(voiceId, btn) {
+      SELECTED_VOICE = voiceId;
+      renderVoiceCards();
+      await withLoading(btn, "Loading sample...", async () => {
+        const res = await fetch("/api/voice/sample", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ voiceId }),
+        });
+        const data = await res.json();
+        if (data.ok && data.audioUrl) {
+          const wrap = document.getElementById("voicePlayerWrap");
+          const audio = document.getElementById("voiceAudio");
+          document.getElementById("voiceProviderLabel").textContent = `Voice sample: ${voiceId} (${data.provider})`;
+          audio.src = data.audioUrl;
+          wrap.classList.remove("hidden");
+          audio.play().catch(() => {});
+          toast(`Playing ${voiceId} sample!`);
+        } else {
+          toast("Sample generation failed.");
+        }
+      });
+    }
+
+    function loadLeadVoiceScript() {
+      const id = Number(document.getElementById("voiceLeadSelect").value);
+      if (!id) return;
+      const l = STATE.leads.find(x => x.id === id);
+      if (!l) return;
+      let audit = {};
+      try { audit = l.audit_json ? JSON.parse(l.audit_json) : {}; } catch {}
+      const problems = (audit.topProblems || []).slice(0, 3)
+        .map((p, i) => `Number ${i + 1}: ${p.title}. ${p.businessCost}`)
+        .join(" ");
+      const speedNote = audit.mobilePageSpeed !== null && audit.mobilePageSpeed !== undefined
+        ? `On mobile, your site currently scores ${audit.mobilePageSpeed} out of 100.`
+        : `When I tested the site on a phone screen, it took longer than expected to load cleanly.`;
+      document.getElementById("voiceScript").value =
+        `Hi ${l.business_name} team, this is ${STATE.profile.senderName || "Lallo"} from ${STATE.profile.businessName || "Lallo Web Studio"}. I took a quick look at your website while reviewing local ${l.niche} businesses in ${l.city}, and put together this short visual audit for you. ${speedNote} ${problems || "A few small mobile and tap-to-call improvements would make it much easier for local visitors to reach you."} None of this requires starting from scratch. If you would like to walk through the exact fix list, reply to my email or use the 10-minute call button right below. Thanks for listening.`;
+    }
+
+    async function previewStudioVoice(btn) {
+      await withLoading(btn, "Synthesizing neural voice...", async () => {
+        const script = document.getElementById("voiceScript").value.trim();
+        const speed = Number(document.getElementById("voiceSpeed").value || 1.0);
+        const res = await fetch("/api/voice/preview", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ script, voiceId: SELECTED_VOICE, speed }),
+        });
+        const data = await res.json();
+        if (data.ok && data.audioUrl) {
+          const wrap = document.getElementById("voicePlayerWrap");
+          const audio = document.getElementById("voiceAudio");
+          document.getElementById("voiceProviderLabel").textContent = `Generated with ${data.provider} (${SELECTED_VOICE} · ${speed.toFixed(2)}×)`;
+          audio.src = data.audioUrl;
+          wrap.classList.remove("hidden");
+          audio.play().catch(() => {});
+          toast(`Studio voice ready (${data.provider})!`);
+        } else {
+          toast("Voice synthesis failed.");
+        }
+      });
+    }
+
+    async function saveDefaultVoice(btn) {
+      await withLoading(btn, "Saving default voice...", async () => {
+        await fetch("/api/settings", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ profile: { ttsVoice: SELECTED_VOICE } }),
+        });
+        toast(`Saved ${SELECTED_VOICE} as default studio voice!`);
+        await loadData();
+      });
+    }
+
+    async function applyVoiceToSelectedLead(btn) {
+      const leadId = Number(document.getElementById("voiceLeadSelect").value);
+      if (!leadId) { toast("Select a lead from the dropdown first."); return; }
+      await withLoading(btn, "Updating lead audit audio...", async () => {
+        const script = document.getElementById("voiceScript").value.trim();
+        const speed = Number(document.getElementById("voiceSpeed").value || 1.0);
+        const res = await fetch("/api/voice/regenerate", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ leadId, voiceId: SELECTED_VOICE, speed, script }),
+        });
+        const data = await res.json();
+        toast(data.ok ? `Updated lead voiceover with ${data.provider}!` : "Failed to update lead voiceover.");
+      });
+    }
+
+    async function regenerateAllWeakVoices(btn) {
+      await withLoading(btn, "Upgrading all weak-site audits...", async () => {
+        const speed = Number(document.getElementById("voiceSpeed").value || 1.0);
+        const res = await fetch("/api/voice/regenerate", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ voiceId: SELECTED_VOICE, speed }),
+        });
+        const data = await res.json();
+        toast(data.ok ? `Upgraded ${data.regenerated} weak-site audit(s) with ${data.provider}!` : "Upgrade failed.");
+      });
+    }
+
+    async function runBatchOperations(btn) {
+      const steps = [];
+      if (document.getElementById("opRebuild").checked) steps.push({ label: "Rebuilding prototypes", url: "/api/proofs/rebuild-previews", body: {} });
+      if (document.getElementById("opVoices").checked) steps.push({ label: "Upgrading neural voices", url: "/api/voice/regenerate", body: { voiceId: STATE.profile.ttsVoice || "bm_george", speed: 1.0 } });
+      if (document.getElementById("opAiPolish").checked) steps.push({ label: "AI-polishing drafts", url: "/api/ops/ai-polish-all", body: { model: document.getElementById("runModel").value } });
+      if (document.getElementById("opFollowups").checked) steps.push({ label: "Checking due follow-ups", url: "/api/followups/run", body: {} });
+      if (document.getElementById("opGmailReplies").checked) steps.push({ label: "Checking Gmail replies & opt-outs", url: "/api/gmail/check-replies", body: {} });
+      if (document.getElementById("opGmailPush").checked) steps.push({ label: "Pushing local drafts to Gmail", url: "/api/gmail/push-drafts", body: {} });
+      if (document.getElementById("opDeploy").checked) steps.push({ label: "Deploying to Netlify", url: "/api/deploy", body: {} });
+      if (document.getElementById("opNotion").checked) steps.push({ label: "Syncing Notion", url: "/api/sync-notion", body: {} });
+
+      if (steps.length === 0) { toast("Select at least one operation first."); return; }
+
+      const logEl = document.getElementById("batchOpLog");
+      logEl.classList.remove("hidden");
+      logEl.textContent = `Running ${steps.length} operation(s)...\n`;
+
+      await withLoading(btn, `Running (${steps.length})...`, async () => {
+        for (let i = 0; i < steps.length; i++) {
+          const s = steps[i];
+          setLiveOp(`[${i + 1}/${steps.length}] ${s.label}...`);
+          logEl.textContent += `[${i + 1}/${steps.length}] ${s.label}... `;
+          try {
+            const res = await fetch(s.url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(s.body),
+            });
+            const data = await res.json();
+            logEl.textContent += res.ok ? `OK (${JSON.stringify(data)})\n` : `SKIPPED (${data.error || data.reason || "check settings"})\n`;
+          } catch (e) {
+            logEl.textContent += `ERROR (${e})\n`;
+          }
+          logEl.scrollTop = logEl.scrollHeight;
+        }
+        await loadData();
+        toast(`Finished ${steps.length} operation(s)!`);
+      });
+    }
+
+    /* ================= CALL MODE & ANALYTICS ================= */
+    let CALL_INDEX = 0;
+
+    function renderAnalytics() {
+      const rows = STATE.analytics || [];
+      document.getElementById("analyticsBody").innerHTML = rows.map(r => {
+        const replyPct = r.sent ? Math.round((r.replied / r.sent) * 100) + "%" : "—";
+        const tot = Math.max(1, r.total);
+        const sentW = Math.round((r.sent / tot) * 100);
+        const repW = Math.round((r.replied / tot) * 100);
+        const wonW = Math.round((r.won / tot) * 100);
+        return `<tr class="funnel-row" onclick="jumpToLeadsFilter({ q: '${esc(r.niche)}' })" title="Filter Leads Pipeline by ${esc(r.niche)}">
+          <td><strong style="text-transform:capitalize">${esc(r.niche)}</strong></td>
+          <td>${r.total}</td>
+          <td>${r.drafted}</td>
+          <td>${r.phoneOnly}</td>
+          <td>${r.sent}</td>
+          <td>${r.replied} <span class="muted">(${replyPct})</span></td>
+          <td>${r.booked}</td>
+          <td><strong>${r.won}</strong></td>
+          <td>
+            <div class="funnel-bar">
+              <span style="width:${sentW}%;background:#0a84ff"></span>
+              <span style="width:${repW}%;background:#ff9f0a"></span>
+              <span style="width:${wonW}%;background:#30d158"></span>
+            </div>
+          </td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="9" class="muted" style="text-align:center;padding:18px">No niche data yet.</td></tr>`;
+    }
+
+    function getCallQueue() {
+      return (STATE.leads || [])
+        .filter(l => l.phone && !["won", "lost", "opted_out"].includes(l.status))
+        .sort((a, b) => {
+          const prio = (s) => (s === "opened_replied" ? 3 : s === "phone_only" ? 2 : 1);
+          return prio(b.status) - prio(a.status) || (b.opportunity_score ?? 0) - (a.opportunity_score ?? 0);
+        });
+    }
+
+    function callModeStep(delta) {
+      const q = getCallQueue();
+      if (!q.length) return;
+      CALL_INDEX = (CALL_INDEX + delta + q.length) % q.length;
+      renderCallMode();
+    }
+
+    function renderCallMode() {
+      const q = getCallQueue();
+      if (!q.length) {
+        document.getElementById("callBizName").textContent = "Call Queue Empty";
+        document.getElementById("callBizMeta").textContent = "All leads with phone numbers have been completed.";
+        document.getElementById("callQueuePos").textContent = "0 / 0";
+        document.getElementById("callScriptBox").textContent = "";
+        return;
+      }
+      if (CALL_INDEX >= q.length) CALL_INDEX = 0;
+      const l = q[CALL_INDEX];
+      document.getElementById("callBizName").textContent = l.business_name;
+      document.getElementById("callBizMeta").textContent = `${l.niche} · ${l.city}, ${l.country}${l.rating ? ` · ★ ${l.rating} (${l.review_count || 0} reviews)` : ""} · Status: ${l.status}`;
+      document.getElementById("callQueuePos").textContent = `${CALL_INDEX + 1} / ${q.length}`;
+      const ph = document.getElementById("callPhoneLink");
+      ph.href = `tel:${l.phone.replace(/\s+/g, "")}`;
+      ph.textContent = `Call ${l.phone}`;
+      const pr = document.getElementById("callProofLink");
+      const href = l.proof_link && l.proof_link.includes("framer.website") ? l.proof_link : l.local_proof_url;
+      pr.href = href || "#";
+      pr.style.display = href ? "inline-flex" : "none";
+      document.getElementById("callScoreBadge").innerHTML = scoreBadge(l.opportunity_score);
+      document.getElementById("callGroupBadge").innerHTML = `<span class="pill ${esc(l.group_type)}">${esc(l.group_type.replace("_", " "))}</span>`;
+      document.getElementById("callScriptBox").textContent =
+        l.call_prep || `• Opener: "Hi, I noticed ${l.business_name} in ${l.city} and put together a quick ${l.group_type === "no_site" ? "concept website preview" : "website audit"} for you."\n• Hook: ${l.visible_problem || "No dedicated website linked on Google Maps."}\n• Close: "Worth a quick 10-minute look this week?"`;
+      document.getElementById("callNotesBox").value = l.call_notes || "";
+    }
+
+    async function recordCallOutcome(outcome, btn) {
+      const q = getCallQueue();
+      const l = q[CALL_INDEX];
+      if (!l) return;
+      const notes = document.getElementById("callNotesBox").value.trim();
+      const stamp = new Date().toISOString().slice(0, 10);
+      await withLoading(btn, "Saving outcome...", async () => {
+        if (outcome === "opted_out") {
+          await fetch(`/api/leads/${l.id}/opt-out`, { method: "POST" });
+          toast(`${l.business_name} opted out & blocked in DNC.`);
+        } else {
+          const patch = { call_notes: notes ? `${notes}\n[${stamp} Call]: ${outcome}` : `[${stamp} Call]: ${outcome}` };
+          if (outcome === "call_booked" || outcome === "won") patch.status = outcome;
+          if (outcome === "voicemail") {
+            const d = new Date(); d.setDate(d.getDate() + 2);
+            patch.next_action_date = d.toISOString().slice(0, 10);
+          }
+          await fetch(`/api/leads/${l.id}`, {
+            method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch),
+          });
+          toast(`Logged "${outcome}" for ${l.business_name}.`);
+        }
+        CALL_INDEX++;
+        await loadData();
+      });
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+      const isLight = document.body.classList.contains("light");
+      localStorage.setItem("meridian_theme", isLight ? "light" : "dark");
+      document.getElementById("themeBtn").innerHTML = isLight
+        ? `<svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Switch to Dark Blue`
+        : `<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg> Switch to Light Mode`;
+    }
+    if (localStorage.getItem("meridian_theme") === "light") toggleTheme();
+
+    function tickHeroClock() {
+      const el = document.getElementById("heroClockLabel");
+      if (el) {
+        const now = new Date();
+        el.textContent = `Local Telemetry · ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+      }
+    }
+    tickHeroClock();
+    setInterval(tickHeroClock, 1000);
+
+    loadData().then(() => {
+      syncServerLogs(false);
+      pushNotif(`Workspace ready — ${STATE.leads.length} leads & ${STATE.drafts.length} drafts`, "ok");
+    });
+  </script>
+
+  <script type="module">
+    import * as THREE from "/vendor/three/three.module.js";
+
+    const canvas = document.getElementById("earthCanvas");
+    const stage = document.getElementById("earthStage");
+    const tooltip = document.getElementById("earthTooltip");
+
+    function latLonToVec3(latDeg, lonDeg, r = 1) {
+      const phi = (90 - latDeg) * (Math.PI / 180);
+      const theta = (lonDeg + 180) * (Math.PI / 180);
+      return new THREE.Vector3(
+        -r * Math.sin(phi) * Math.cos(theta),
+        r * Math.cos(phi),
+        r * Math.sin(phi) * Math.sin(theta)
+      );
+    }
+
+    function vec3ToLatLon(v) {
+      const n = v.clone().normalize();
+      const lat = 90 - Math.acos(Math.max(-1, Math.min(1, n.y))) * (180 / Math.PI);
+      const lon = Math.atan2(n.z, -n.x) * (180 / Math.PI) - 180;
+      const wrappedLon = ((lon + 540) % 360) - 180;
+      return { lat, lon: wrappedLon };
+    }
+
+    function lonLatToCamAngles(latDeg, lonDeg) {
+      // Computes worldGroup.rotation.y and worldGroup.rotation.x so (latDeg, lonDeg) faces +Z camera
+      const v = latLonToVec3(latDeg, lonDeg, 1);
+      const rotY = Math.atan2(-v.x, v.z);
+      const zAfterY = Math.hypot(v.x, v.z);
+      const rotX = Math.atan2(v.y, zAfterY);
+      return { rotY, rotX };
+    }
+
+    async function initWebGLEarth() {
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+      } catch (err) {
+        window.addLog?.("error", "ui", "WebGL unavailable: " + (err?.message || err));
+        return;
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, 1.4, 0.1, 100);
+      let camZ = 3.1;
+      let targetCamZ = 3.1;
+      camera.position.set(0, 0, camZ);
+
+      // Lights
+      scene.add(new THREE.AmbientLight(0x6e8dc2, 0.9));
+      scene.add(new THREE.HemisphereLight(0x88c0ff, 0x0a1428, 0.85));
+      const sun = new THREE.DirectionalLight(0xffffff, 1.55);
+      sun.position.set(4.5, 2.5, 4.0);
+      scene.add(sun);
+      const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.75);
+      rimLight.position.set(-4, -1.5, -3);
+      scene.add(rimLight);
+
+      // Starfield backdrop
+      const starGeo = new THREE.BufferGeometry();
+      const starCount = 420;
+      const starPos = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const rad = 14 + Math.random() * 10;
+        starPos[i * 3] = rad * Math.sin(phi) * Math.cos(theta);
+        starPos[i * 3 + 1] = rad * Math.cos(phi);
+        starPos[i * 3 + 2] = rad * Math.sin(phi) * Math.sin(theta);
+      }
+      starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+      const starField = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x93c5fd, size: 0.06, transparent: true, opacity: 0.75 }));
+      scene.add(starField);
+
+      const worldGroup = new THREE.Group();
+      scene.add(worldGroup);
+
+      // Procedural high-res earth texture generated from Natural Earth polygons
+      const texCanvas = document.createElement("canvas");
+      texCanvas.width = 1024;
+      texCanvas.height = 512;
+      const tctx = texCanvas.getContext("2d");
+
+      function paintBaseOcean() {
+        const grad = tctx.createLinearGradient(0, 0, 0, texCanvas.height);
+        grad.addColorStop(0, "#0b244d");
+        grad.addColorStop(0.5, "#09336e");
+        grad.addColorStop(1, "#081c3e");
+        tctx.fillStyle = grad;
+        tctx.fillRect(0, 0, texCanvas.width, texCanvas.height);
+        // Subtle 15-degree graticule
+        tctx.strokeStyle = "rgba(125, 211, 252, 0.07)";
+        tctx.lineWidth = 1;
+        for (let lon = -180; lon <= 180; lon += 15) {
+          const x = ((lon + 180) / 360) * texCanvas.width;
+          tctx.beginPath(); tctx.moveTo(x, 0); tctx.lineTo(x, texCanvas.height); tctx.stroke();
+        }
+        for (let lat = -75; lat <= 75; lat += 15) {
+          const y = ((90 - lat) / 180) * texCanvas.height;
+          tctx.beginPath(); tctx.moveTo(0, y); tctx.lineTo(texCanvas.width, y); tctx.stroke();
+        }
+      }
+      paintBaseOcean();
+
+      const earthTexture = new THREE.CanvasTexture(texCanvas);
+      earthTexture.colorSpace = THREE.SRGBColorSpace;
+
+      const earthMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1, 56, 56),
+        new THREE.MeshPhongMaterial({
+          map: earthTexture,
+          specular: new THREE.Color(0x2a69b5),
+          shininess: 18,
+        })
+      );
+      worldGroup.add(earthMesh);
+
+      // Atmospheric Fresnel glow halo
+      const atmosMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1.11, 48, 48),
+        new THREE.ShaderMaterial({
+          side: THREE.BackSide,
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          vertexShader: `
+            varying vec3 vNormal;
+            void main() {
+              vNormal = normalize(normalMatrix * normal);
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            varying vec3 vNormal;
+            void main() {
+              float intensity = pow(0.66 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.2);
+              gl_FragColor = vec4(0.18, 0.58, 1.0, 1.0) * intensity * 1.15;
+            }
+          `,
+        })
+      );
+      scene.add(atmosMesh);
+
+      const bordersGroup = new THREE.Group();
+      const pillarsGroup = new THREE.Group();
+      const targetGroup = new THREE.Group();
+      worldGroup.add(bordersGroup, pillarsGroup, targetGroup);
+
+      // Load real Natural Earth polygons & paint crisp land + 3D borders
+      let worldData = null;
+      try {
+        const res = await rawFetch("/api/geo/world");
+        if (res.ok) worldData = await res.json();
+      } catch {}
+
+      if (worldData) {
+        tctx.fillStyle = "#173c66";
+        tctx.strokeStyle = "rgba(125, 211, 252, 0.35)";
+        tctx.lineWidth = 1.0;
+        for (const ring of worldData.borders || []) {
+          if (!ring.length) continue;
+          tctx.beginPath();
+          let prevLon = ring[0][0];
+          ring.forEach(([lon, lat], idx) => {
+            const x = ((lon + 180) / 360) * texCanvas.width;
+            const y = ((90 - lat) / 180) * texCanvas.height;
+            if (idx === 0 || Math.abs(lon - prevLon) > 180) tctx.moveTo(x, y);
+            else tctx.lineTo(x, y);
+            prevLon = lon;
+          });
+          tctx.closePath();
+          tctx.fill();
+          tctx.stroke();
+        }
+        earthTexture.needsUpdate = true;
+
+        // 3D elevated border lines
+        const pts = [];
+        for (const ring of worldData.borders || []) {
+          for (let i = 0; i < ring.length - 1; i++) {
+            const a = latLonToVec3(ring[i][1], ring[i][0], 1.003);
+            const b = latLonToVec3(ring[i + 1][1], ring[i + 1][0], 1.003);
+            if (a.distanceTo(b) < 0.7) pts.push(a.x, a.y, a.z, b.x, b.y, b.z);
+          }
+        }
+        const borderGeo = new THREE.BufferGeometry();
+        borderGeo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+        bordersGroup.add(new THREE.LineSegments(borderGeo, new THREE.LineBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.48 })));
+      }
+
+      // Target Reticle Marker at active selected city
+      const reticleRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.022, 0.036, 32),
+        new THREE.MeshBasicMaterial({ color: 0x30d158, side: THREE.DoubleSide, transparent: true, opacity: 0.95 })
+      );
+      const reticleDot = new THREE.Mesh(
+        new THREE.SphereGeometry(0.015, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0x86efac })
+      );
+      targetGroup.add(reticleRing, reticleDot);
+
+      function setTargetMarker(lat, lon) {
+        const pos = latLonToVec3(lat, lon, 1.012);
+        const normal = pos.clone().normalize();
+        reticleDot.position.copy(pos);
+        reticleRing.position.copy(pos);
+        reticleRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
+      }
+      setTargetMarker(51.38, -2.36);
+
+      const pickableMeshes = [];
+      function refreshMarketLayers() {
+        while (pillarsGroup.children.length) pillarsGroup.remove(pillarsGroup.children[0]);
+        pickableMeshes.length = 0;
+
+        const stats = STATE.marketStats || [];
+        const covered = new Set();
+
+        // Render 3D Scanned Market Pillars + Heat Rings for every scanned city in SQLite
+        for (const m of stats) {
+          covered.add(m.city.toLowerCase());
+          const pos = latLonToVec3(m.lat, m.lon, 1.006);
+          const normal = pos.clone().normalize();
+          const weakOrNoRatio = (m.no_site + m.weak_site) / Math.max(1, m.total);
+          const color = m.no_site > m.weak_site ? 0xbf5af2 : weakOrNoRatio >= 0.45 ? 0xff453a : 0x0a84ff;
+          const height = Math.min(0.28, 0.05 + m.total * 0.016);
+
+          const pillar = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.011, 0.015, height, 12),
+            new THREE.MeshPhongMaterial({ color, emissive: color, emissiveIntensity: 0.55 })
+          );
+          pillar.position.copy(pos.clone().addScaledVector(normal, height * 0.5));
+          pillar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
+          pillar.userData = { city: m.city, country: m.country, lat: m.lat, lon: m.lon, total: m.total, no_site: m.no_site, weak_site: m.weak_site };
+          pillarsGroup.add(pillar);
+          pickableMeshes.push(pillar);
+
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(0.022, 0.036, 24),
+            new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
+          );
+          ring.position.copy(pos);
+          ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
+          pillarsGroup.add(ring);
+        }
+
+        // Render curated untapped starter pins for cities not yet scanned
+        for (const c of window.TARGET_CITIES || []) {
+          if (covered.has(c.city.toLowerCase())) continue;
+          const pos = latLonToVec3(c.lat, c.lon, 1.012);
+          const pin = new THREE.Mesh(
+            new THREE.SphereGeometry(0.014, 14, 14),
+            new THREE.MeshBasicMaterial({ color: 0xffd60a })
+          );
+          pin.position.copy(pos);
+          pin.userData = { city: c.city, country: c.country, lat: c.lat, lon: c.lon, total: 0 };
+          pillarsGroup.add(pin);
+          pickableMeshes.push(pin);
+        }
+      }
+      refreshMarketLayers();
+
+      // Rotation, inertia, zoom & raycasting state
+      const initAngles = lonLatToCamAngles(42, 6);
+      worldGroup.rotation.y = initAngles.rotY;
+      worldGroup.rotation.x = initAngles.rotX;
+      let targetRotY = initAngles.rotY;
+      let targetRotX = initAngles.rotX;
+      let velY = 0;
+      let velX = 0;
+      let dragging = false;
+      let movedPx = 0;
+      let lastX = 0;
+      let lastY = 0;
+      let autoSpin = true;
+
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2();
+
+      function updatePointer(e) {
+        const rect = canvas.getBoundingClientRect();
+        pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        return rect;
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        movedPx = 0;
+        autoSpin = false;
+        document.getElementById("btnGlobeSpin")?.classList.remove("active");
+        lastX = e.clientX;
+        lastY = e.clientY;
+        velX = 0;
+        velY = 0;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        const rect = updatePointer(e);
+        if (dragging) {
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          movedPx += Math.hypot(dx, dy);
+          velY = dx * 0.0052;
+          velX = dy * 0.0052;
+          targetRotY += velY;
+          targetRotX = Math.max(-1.25, Math.min(1.25, targetRotX + velX));
+          worldGroup.rotation.y = targetRotY;
+          worldGroup.rotation.x = targetRotX;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          tooltip.style.display = "none";
+          return;
+        }
+        raycaster.setFromCamera(pointerNDC, camera);
+        const hits = raycaster.intersectObjects(pickableMeshes, false);
+        if (hits.length > 0) {
+          const d = hits[0].object.userData;
+          canvas.style.cursor = "pointer";
+          tooltip.style.display = "block";
+          tooltip.textContent = d.total ? `${d.city}, ${d.country} · ${d.total} leads` : `${d.city}, ${d.country} · click to target`;
+          tooltip.style.left = `${Math.min(rect.width - 180, e.clientX - rect.left + 14)}px`;
+          tooltip.style.top = `${Math.max(10, e.clientY - rect.top - 12)}px`;
+        } else {
+          canvas.style.cursor = "grab";
+          tooltip.style.display = "none";
+        }
+      });
+
+      canvas.addEventListener("pointerup", () => {
+        dragging = false;
+      });
+
+      canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        targetCamZ = Math.max(1.95, Math.min(4.6, targetCamZ + e.deltaY * 0.0018));
+      }, { passive: false });
+
+      canvas.addEventListener("click", async (e) => {
+        if (movedPx > 6) return;
+        updatePointer(e);
+        raycaster.setFromCamera(pointerNDC, camera);
+        const pinHits = raycaster.intersectObjects(pickableMeshes, false);
+        if (pinHits.length > 0) {
+          const d = pinHits[0].object.userData;
+          await window.selectGlobeCity?.(d.city, d.country, d.lat, d.lon, true);
+          return;
+        }
+        const globeHits = raycaster.intersectObject(earthMesh, false);
+        if (globeHits.length > 0) {
+          const localPt = worldGroup.worldToLocal(globeHits[0].point.clone());
+          const { lat, lon } = vec3ToLatLon(localPt);
+          const niche = document.getElementById("runNiche")?.value || "";
+          try {
+            const res = await rawFetch(`/api/geo/reverse?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}&niche=${encodeURIComponent(niche)}`);
+            if (res.ok) {
+              const info = await res.json();
+              await window.selectGlobeCity?.(info.city, info.country, info.lat, info.lon, true);
+            }
+          } catch {}
+        }
+      });
+
+      let lastW = 0;
+      let lastH = 0;
+      function resize() {
+        const w = stage.clientWidth || 720;
+        const h = stage.clientHeight || 600;
+        if (w < 10 || h < 10 || (w === lastW && h === lastH)) return;
+        lastW = w;
+        lastH = h;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      let resizeScheduled = false;
+      new ResizeObserver(() => {
+        if (resizeScheduled) return;
+        resizeScheduled = true;
+        requestAnimationFrame(() => {
+          resizeScheduled = false;
+          resize();
+        });
+      }).observe(stage);
+      resize();
+
+      const secGlobeEl = document.getElementById("sec-globe");
+      let tick = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        if (secGlobeEl?.classList.contains("hidden")) return;
+        tick += 0.03;
+        if (!dragging) {
+          if (autoSpin) {
+            targetRotY += 0.0022;
+          } else if (Math.abs(velY) > 0.0001 || Math.abs(velX) > 0.0001) {
+            targetRotY += velY;
+            targetRotX = Math.max(-1.25, Math.min(1.25, targetRotX + velX));
+            velY *= 0.93;
+            velX *= 0.93;
+          }
+          worldGroup.rotation.y += (targetRotY - worldGroup.rotation.y) * 0.09;
+          worldGroup.rotation.x += (targetRotX - worldGroup.rotation.x) * 0.09;
+        }
+        camZ += (targetCamZ - camZ) * 0.1;
+        camera.position.z = camZ;
+
+        const pulseScale = 1 + Math.sin(tick * 2.5) * 0.25;
+        reticleRing.scale.set(pulseScale, pulseScale, 1);
+        starField.rotation.y += 0.0003;
+
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animate);
+
+      window.EARTH_CTRL = {
+        resize,
+        refreshMarketLayers,
+        setTargetMarker,
+        flyToLatLon(lat, lon, zoom) {
+          autoSpin = false;
+          document.getElementById("btnGlobeSpin")?.classList.remove("active");
+          const ang = lonLatToCamAngles(lat, lon);
+          targetRotY = ang.rotY;
+          targetRotX = ang.rotX;
+          velX = 0;
+          velY = 0;
+          if (zoom) targetCamZ = Math.max(1.95, Math.min(4.6, zoom));
+        },
+        zoomBy(delta) {
+          targetCamZ = Math.max(1.95, Math.min(4.6, targetCamZ + delta));
+        },
+        resetView() {
+          autoSpin = true;
+          document.getElementById("btnGlobeSpin")?.classList.add("active");
+          const ang = lonLatToCamAngles(42, 6);
+          targetRotY = ang.rotY;
+          targetRotX = ang.rotX;
+          targetCamZ = 3.1;
+        },
+        toggleAutoSpin(btn) {
+          autoSpin = !autoSpin;
+          btn?.classList.toggle("active", autoSpin);
+        },
+        toggleLayer(name, btn) {
+          const grp = name === "borders" ? bordersGroup : pillarsGroup;
+          grp.visible = !grp.visible;
+          btn?.classList.toggle("active", grp.visible);
+        },
+      };
+    }
+
+    initWebGLEarth();
+  </script>
+</body>
+</html>

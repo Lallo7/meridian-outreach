@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Audit for {{BUSINESS_NAME}}</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --accent:#2563eb; --danger:#dc2626; --warn:#d97706; --ok:#16a34a; --bg:#f8fafc; --card:#fff; --border:#e2e8f0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:32px 20px 64px; }
+    .top-pill { display:inline-block; background:#eff6ff; color:#1d4ed8; font-weight:600; font-size:13px; padding:6px 14px; border-radius:999px; margin-bottom:14px; }
+    h1 { font-size:clamp(26px,3.6vw,38px); line-height:1.2; margin-bottom:10px; }
+    .subtitle { color:var(--muted); font-size:16px; margin-bottom:28px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:24px; box-shadow:0 4px 14px rgba(15,23,42,.04); }
+    .audio-box { display:flex; flex-direction:column; gap:10px; background:#0f172a; color:#f8fafc; border-radius:14px; padding:22px 24px; margin-bottom:24px; }
+    .audio-box h2 { font-size:17px; font-weight:700; }
+    .audio-box p { font-size:14px; color:#cbd5e1; }
+    audio { width:100%; margin-top:4px; }
+    .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:24px; }
+    .metric { background:#fff; border:1px solid var(--border); border-radius:12px; padding:18px; }
+    .metric .label { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+    .metric .val { font-size:28px; font-weight:800; margin-top:4px; }
+    .val.bad { color:var(--danger); }
+    .val.warn { color:var(--warn); }
+    .val.good { color:var(--ok); }
+    .shots { display:grid; grid-template-columns:1.5fr 0.75fr; gap:20px; align-items:start; }
+    .shot-frame { border:1px solid var(--border); border-radius:10px; overflow:hidden; background:#f1f5f9; }
+    .shot-frame img { display:block; width:100%; height:auto; }
+    .shot-caption { padding:8px 12px; font-size:13px; color:var(--muted); background:#fff; border-top:1px solid var(--border); }
+    .issue { border-left:4px solid var(--danger); padding:14px 18px; background:#fef2f2; border-radius:0 10px 10px 0; margin-bottom:14px; }
+    .issue h3 { font-size:16px; margin-bottom:4px; color:#991b1b; }
+    .issue p { font-size:14px; color:#334155; }
+    .issue .cost { margin-top:6px; font-weight:600; color:#7f1d1d; }
+    .fix-list { list-style:none; display:grid; gap:10px; }
+    .fix-list li { padding-left:24px; position:relative; font-size:15px; }
+    .fix-list li::before { content:"✓"; position:absolute; left:0; color:var(--ok); font-weight:800; }
+    .cta-box { text-align:center; background:#eff6ff; border:1px solid #bfdbfe; border-radius:14px; padding:28px 24px; }
+    .cta-btn { display:inline-block; margin-top:14px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; padding:13px 26px; border-radius:8px; }
+    @media (max-width:768px) { .shots { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-pill">Personal Website Audit · {{DATE_CHECKED}}</div>
+    <h1>Quick Website Audit for {{BUSINESS_NAME}}</h1>
+    <p class="subtitle">Reviewed <strong>{{WEBSITE_URL}}</strong> for local {{NICHE}} customers in {{CITY}}, {{COUNTRY}}.</p>
+
+    {{AUDIO_SECTION}}
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="label">Mobile Speed</div>
+        <div class="val {{SPEED_CLASS}}">{{PAGESPEED_DISPLAY}}</div>
+      </div>
+      <div class="metric">
+        <div class="label">HTTPS Security</div>
+        <div class="val {{HTTPS_CLASS}}">{{HTTPS_DISPLAY}}</div>
+      </div>
+      <div class="metric">
+        <div class="label">Mobile Layout</div>
+        <div class="val {{MOBILE_CLASS}}">{{MOBILE_DISPLAY}}</div>
+      </div>
+      <div class="metric">
+        <div class="label">Tap-to-Call / CTA</div>
+        <div class="val {{CTA_CLASS}}">{{CTA_DISPLAY}}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:20px;margin-bottom:16px;">What Visitors See Right Now</h2>
+      <div class="shots">
+        {{SCREENSHOTS_HTML}}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:20px;margin-bottom:16px;">The 3 Biggest Issues Costing You Calls</h2>
+      {{PROBLEMS_HTML}}
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:20px;margin-bottom:14px;">How It Should Look Instead</h2>
+      <ul class="fix-list">
+        <li>Loads in under 2 seconds on mobile data with a clean HTTPS certificate.</li>
+        <li>Sticky tap-to-call button and 1-step quote request visible immediately on phones.</li>
+        <li>Your real Google reviews and core {{NICHE}} services showcased right above the fold.</li>
+      </ul>
+    </div>
+
+    <div class="cta-box">
+      <h2 style="font-size:22px;">Want me to walk through fixing these?</h2>
+      <p style="color:var(--muted);margin-top:6px;">No pressure — happy to share the exact fix list in a quick 10-minute call.</p>
+      <a class="cta-btn" href="{{BOOKING_URL}}">Book a 10-Minute Call with {{SENDER_NAME}}</a>
+      <p style="font-size:13px;color:var(--muted);margin-top:12px;">Prepared by {{SENDER_NAME}} · {{SENDER_BUSINESS}}</p>
+    </div>
+  </div>
+</body>
+</html>

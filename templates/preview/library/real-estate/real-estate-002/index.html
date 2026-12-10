@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><!--uwt-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{businessName}}</title>
+<meta name="description" content="Helping families buy and sell in Your Town.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- MERIDIAN_CONCEPT_BANNER -->
+  {{{conceptBanner}}}
+<header class="wrap nav"><a class="brand" href="#">{{businessName}} <span style="color:var(--gold)">Realty</span></a><nav class="links"><a href="#listings">Listings</a><a href="#areas">Neighborhoods</a><a href="#about">About</a><a class="btn" href="#value">Home value</a></nav></header>
+<section class="hero"><div class="wrap"><p class="eyebrow" style="color:#f3dcb3">Your Town real estate</p><h1>Find the home that fits your life.</h1><p>Buying, selling or just curious what your home is worth? Start here.</p><form class="search" action="#"><input placeholder="City, neighborhood or ZIP" aria-label="Location"><select aria-label="Price"><option>Any price</option><option>Under $400k</option><option>$400k to $700k</option><option>$700k+</option></select><button class="btn" type="submit">Search homes</button></form><p style="margin-top:10px"><small>Connect search to your listing feed (ask your broker which one you may use).</small></p></div></section>
+<section id="listings"><div class="wrap"><h2 style="font-size:2.4rem">Featured listings</h2><div class="listings"><div class="home"><div class="img h1"><span>For sale</span></div><div class="info"><p class="price">$000,000</p><p>12 Oak Lane, Your Town</p><div class="facts"><span>3 beds</span><span>2 baths</span><span>1,850 sq ft</span></div></div></div><div class="home"><div class="img h2"><span>New</span></div><div class="info"><p class="price">$000,000</p><p>48 River Road, Your Town</p><div class="facts"><span>4 beds</span><span>3 baths</span><span>2,400 sq ft</span></div></div></div><div class="home"><div class="img h3"><span>Open house Sat</span></div><div class="info"><p class="price">$000,000</p><p>7 Hill Court, Your Town</p><div class="facts"><span>2 beds</span><span>2 baths</span><span>1,200 sq ft</span></div></div></div></div><p><small>Sample listings. Use real listings and photos you are allowed to show.</small></p></div></section>
+<section id="areas" style="background:var(--soft)"><div class="wrap"><h2 style="font-size:2.4rem">Neighborhood guides</h2><div class="hoods"><div class="hood" style="background:#fff"><b>Downtown</b>Walkable, cafes, condos.</div><div class="hood" style="background:#fff"><b>Riverside</b>Parks and family homes.</div><div class="hood" style="background:#fff"><b>Hillcrest</b>Views and big yards.</div><div class="hood" style="background:#fff"><b>Northside</b>Great schools, quiet streets.</div></div></div></section>
+<section id="about"><div class="wrap agent"><div class="photo" aria-hidden="true">TB</div><div><p class="eyebrow" style="color:var(--gold)">Your agent</p><h2 style="font-size:2.4rem">{{businessName}}</h2><p>License number, brokerage name and a short, warm bio. Say how long you have lived and worked here, and what clients can expect.</p><p><a class="btn btn-ghost" href="tel:{{phoneHref}}">Call {{phoneDisplay}}</a></p></div></div></section>
+<section id="value"><div class="wrap"><div class="val"><div><h2>What is your home worth?</h2><p>Get a free, no-obligation estimate from a local expert, not an algorithm.</p></div><form action="#"><input placeholder="Your address" aria-label="Your address" required><input type="email" placeholder="Your email" aria-label="Your email" required><button class="btn" type="submit">Get my estimate</button></form></div></div></section>
+
+  <!-- MERIDIAN_REAL_BUSINESS_DATA -->
+  {{{realBusinessSection}}}
+  <footer><div class="wrap"><p>{{businessName}} Realty &middot; Brokerage name &middot; Equal housing opportunity</p><p><!-- Credit: you may remove this line. A link back is appreciated, never required. -->Template by <a href="https://ultimatewebtemplates.com/templates/open-house-ultimate">Ultimate Web Templates</a></p></div></footer>
+</body>
+</html>

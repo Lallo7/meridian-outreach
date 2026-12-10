@@ -1,0 +1,1360 @@
+{
+  "version": 1,
+  "count": 20,
+  "templates": [
+    {
+      "id": "plumbing-001",
+      "name": "Handy Home Services",
+      "category": "plumbing",
+      "niche": [
+        "plumber",
+        "plumbing",
+        "hvac",
+        "heating",
+        "boiler",
+        "electrician",
+        "handyman",
+        "home services",
+        "drain"
+      ],
+      "style": [
+        "high-trust",
+        "modern",
+        "clean",
+        "conversion"
+      ],
+      "path": "templates/preview/library/plumbing/plumbing-001",
+      "pages": [
+        "about.html",
+        "areas.html",
+        "contact.html",
+        "index.html",
+        "projects.html",
+        "quote.html",
+        "reviews.html",
+        "service.html",
+        "services.html"
+      ],
+      "sections": [
+        "topbar",
+        "hero",
+        "zip-checker",
+        "trust-bar",
+        "services",
+        "projects",
+        "faq",
+        "cta",
+        "footer"
+      ],
+      "features": [
+        "instant-quote-calculator",
+        "service-area-checker",
+        "tap-to-call",
+        "mobile-call-bar",
+        "multi-page"
+      ],
+      "conversion": "quote-and-call",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/plumbing-001-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/plumbing-001-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Brightline Home Services",
+          "Brightline"
+        ],
+        "phones": [
+          "(303) 555-0148"
+        ],
+        "emails": [
+          "hello@brightline.example"
+        ]
+      }
+    },
+    {
+      "id": "plumbing-002",
+      "name": "Brightline Plumbing",
+      "category": "plumbing",
+      "niche": [
+        "plumber",
+        "plumbing",
+        "emergency plumber",
+        "drain cleaning",
+        "water heater",
+        "heating"
+      ],
+      "style": [
+        "bold",
+        "conversion",
+        "clean"
+      ],
+      "path": "templates/preview/library/plumbing/plumbing-002",
+      "pages": [
+        "index.html"
+      ],
+      "sections": [
+        "topbar",
+        "hero",
+        "services",
+        "service-area",
+        "reviews",
+        "quote-form",
+        "footer"
+      ],
+      "features": [
+        "tap-to-call",
+        "quote-form",
+        "mobile-call-bar",
+        "zero-external-deps"
+      ],
+      "conversion": "call-and-quote",
+      "framework": "HTML5 + CSS3",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/plumbing-002-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/plumbing-002-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "ultimatewebtemplates/free-website-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Brightline Plumbing",
+          "Brightline"
+        ],
+        "phones": [
+          "(000) 000-0000"
+        ],
+        "emails": []
+      }
+    },
+    {
+      "id": "dental-001",
+      "name": "Smile Family Dental",
+      "category": "dental",
+      "niche": [
+        "dentist",
+        "dentiste",
+        "dental",
+        "orthodontist",
+        "cosmetic dentist",
+        "dental clinic"
+      ],
+      "style": [
+        "warm",
+        "friendly",
+        "modern",
+        "accessible"
+      ],
+      "path": "templates/preview/library/dental/dental-001",
+      "pages": [
+        "book.html",
+        "contact.html",
+        "emergency.html",
+        "index.html",
+        "new-patients.html",
+        "pricing.html",
+        "team.html",
+        "treatments.html"
+      ],
+      "sections": [
+        "hero",
+        "treatments",
+        "team",
+        "hours-map",
+        "cta",
+        "footer"
+      ],
+      "features": [
+        "online-booking",
+        "cost-estimator",
+        "emergency-page",
+        "opening-hours",
+        "multi-page"
+      ],
+      "conversion": "appointment-booking",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/dental-001-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/dental-001-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Grin Lane Dental",
+          "Grin Lane"
+        ],
+        "phones": [
+          "(208) 555-0147"
+        ],
+        "emails": [
+          "hello@grinlanedental.example"
+        ]
+      }
+    },
+    {
+      "id": "dental-002",
+      "name": "Brightside Clinic",
+      "category": "dental",
+      "niche": [
+        "clinic",
+        "medical",
+        "doctor",
+        "dentist",
+        "healthcare",
+        "chiropractor",
+        "optician"
+      ],
+      "style": [
+        "calm",
+        "clinical",
+        "accessible",
+        "clean"
+      ],
+      "path": "templates/preview/library/dental/dental-002",
+      "pages": [
+        "appointments.html",
+        "contact.html",
+        "index.html",
+        "patients.html",
+        "service.html",
+        "services.html",
+        "team.html"
+      ],
+      "sections": [
+        "hero",
+        "services",
+        "team",
+        "patients",
+        "appointments",
+        "footer"
+      ],
+      "features": [
+        "appointment-request",
+        "accessible-nav",
+        "multi-page"
+      ],
+      "conversion": "appointment-booking",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/dental-002-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/dental-002-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Brightside Dental",
+          "Brightside"
+        ],
+        "phones": [
+          "(503) 555-0142"
+        ],
+        "emails": [
+          "hello@brightside.example",
+          "you@example.com"
+        ]
+      }
+    },
+    {
+      "id": "dental-003",
+      "name": "Ledgerock Therapy Clinic",
+      "category": "dental",
+      "niche": [
+        "physical therapy",
+        "physiotherapy",
+        "physio",
+        "rehab",
+        "sports clinic",
+        "osteopath",
+        "chiropractor",
+        "medical"
+      ],
+      "style": [
+        "editorial",
+        "clinical",
+        "trustworthy"
+      ],
+      "path": "templates/preview/library/dental/dental-003",
+      "pages": [
+        "book.html",
+        "conditions.html",
+        "contact.html",
+        "exercises.html",
+        "index.html",
+        "prices.html",
+        "team.html",
+        "treatments.html"
+      ],
+      "sections": [
+        "hero",
+        "conditions",
+        "treatments",
+        "team",
+        "booking",
+        "footer"
+      ],
+      "features": [
+        "symptom-guide",
+        "appointment-booking",
+        "multi-page"
+      ],
+      "conversion": "consultation-booking",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/dental-003-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/dental-003-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Ledgerock Physical Therapy",
+          "Ledgerock"
+        ],
+        "phones": [
+          "(406) 555-0126"
+        ],
+        "emails": [
+          "hello@ledgerockpt.example"
+        ]
+      }
+    },
+    {
+      "id": "construction-001",
+      "name": "Keystone Design-Build",
+      "category": "construction",
+      "niche": [
+        "roofer",
+        "roofing",
+        "construction",
+        "contractor",
+        "builder",
+        "remodeling",
+        "renovation",
+        "architect"
+      ],
+      "style": [
+        "architectural",
+        "bold",
+        "industrial",
+        "high-trust"
+      ],
+      "path": "templates/preview/library/construction/construction-001",
+      "pages": [
+        "about.html",
+        "contact.html",
+        "estimate.html",
+        "index.html",
+        "project.html",
+        "projects.html",
+        "services.html"
+      ],
+      "sections": [
+        "topbar",
+        "hero",
+        "stats",
+        "projects",
+        "services",
+        "estimator",
+        "footer"
+      ],
+      "features": [
+        "project-estimator",
+        "portfolio-showcase",
+        "multi-page"
+      ],
+      "conversion": "project-estimate",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/construction-001-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/construction-001-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Corbel Design-Build",
+          "Corbel",
+          "CORBEL"
+        ],
+        "phones": [
+          "(414) 555-0187"
+        ],
+        "emails": [
+          "hello@corbel.example"
+        ]
+      }
+    },
+    {
+      "id": "restaurant-001",
+      "name": "Olive & Ember Bistro",
+      "category": "restaurant",
+      "niche": [
+        "restaurant",
+        "bistro",
+        "steakhouse",
+        "wine bar",
+        "dining",
+        "grill",
+        "mediterranean"
+      ],
+      "style": [
+        "luxury",
+        "dark",
+        "editorial",
+        "warm"
+      ],
+      "path": "templates/preview/library/restaurant/restaurant-001",
+      "pages": [
+        "about.html",
+        "contact.html",
+        "events.html",
+        "index.html",
+        "menu.html",
+        "reservations.html"
+      ],
+      "sections": [
+        "hero",
+        "story",
+        "menu-preview",
+        "events",
+        "reservations",
+        "footer"
+      ],
+      "features": [
+        "table-reservations",
+        "menu-pages",
+        "hours-status",
+        "multi-page"
+      ],
+      "conversion": "table-reservations",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/restaurant-001-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/restaurant-001-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Olive &amp; Ember",
+          "Olive & Ember"
+        ],
+        "phones": [
+          "(410) 555-0120"
+        ],
+        "emails": [
+          "hello@oliveandember.example",
+          "you@example.com"
+        ]
+      }
+    },
+    {
+      "id": "restaurant-002",
+      "name": "Bramble Bakery & Cafe",
+      "category": "restaurant",
+      "niche": [
+        "cafe",
+        "coffee",
+        "bakery",
+        "pastry",
+        "brunch",
+        "patisserie",
+        "tea room"
+      ],
+      "style": [
+        "warm",
+        "artisanal",
+        "bright"
+      ],
+      "path": "templates/preview/library/restaurant/restaurant-002",
+      "pages": [
+        "about.html",
+        "cafe.html",
+        "cakes.html",
+        "checkout.html",
+        "index.html",
+        "shop.html",
+        "visit.html"
+      ],
+      "sections": [
+        "hero",
+        "menu",
+        "bake-board",
+        "pickup-order",
+        "footer"
+      ],
+      "features": [
+        "order-ahead-pickup",
+        "cake-builder",
+        "multi-page"
+      ],
+      "conversion": "pickup-orders",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/restaurant-002-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/restaurant-002-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Bramble &amp; Rye",
+          "Bramble & Rye"
+        ],
+        "phones": [
+          "(518) 555-0129"
+        ],
+        "emails": [
+          "hello@brambleandrye.example",
+          "you@example.com"
+        ]
+      }
+    },
+    {
+      "id": "restaurant-003",
+      "name": "Saffron Dining",
+      "category": "restaurant",
+      "niche": [
+        "restaurant",
+        "indian restaurant",
+        "italian restaurant",
+        "thai restaurant",
+        "bistro",
+        "cafe"
+      ],
+      "style": [
+        "editorial",
+        "elegant",
+        "warm"
+      ],
+      "path": "templates/preview/library/restaurant/restaurant-003",
+      "pages": [
+        "index.html"
+      ],
+      "sections": [
+        "hero",
+        "tabbed-menu",
+        "chef-story",
+        "tasting",
+        "reservations",
+        "footer"
+      ],
+      "features": [
+        "tabbed-menu",
+        "reservation-form",
+        "bundled-fonts"
+      ],
+      "conversion": "table-reservations",
+      "framework": "HTML5 + CSS3 + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/restaurant-003-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/restaurant-003-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "ultimatewebtemplates/free-website-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Saffron"
+        ],
+        "phones": [
+          "(000) 000-0000"
+        ],
+        "emails": []
+      }
+    },
+    {
+      "id": "beauty-001",
+      "name": "Bloom Hair & Spa",
+      "category": "beauty",
+      "niche": [
+        "salon",
+        "hair salon",
+        "spa",
+        "beauty",
+        "nails",
+        "facial",
+        "aesthetics",
+        "skin clinic"
+      ],
+      "style": [
+        "quiet-luxury",
+        "elegant",
+        "editorial",
+        "soft"
+      ],
+      "path": "templates/preview/library/beauty/beauty-001",
+      "pages": [
+        "about.html",
+        "book.html",
+        "contact.html",
+        "gallery.html",
+        "gift-cards.html",
+        "index.html",
+        "services.html",
+        "team.html"
+      ],
+      "sections": [
+        "hero",
+        "stats",
+        "services",
+        "team",
+        "gallery",
+        "booking",
+        "footer"
+      ],
+      "features": [
+        "online-booking",
+        "gift-cards",
+        "gallery",
+        "multi-page"
+      ],
+      "conversion": "appointment-booking",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/beauty-001-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/beauty-001-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Bloom Hair &amp; Spa",
+          "Bloom Hair & Spa",
+          "Bloom"
+        ],
+        "phones": [
+          "(941) 555-0173"
+        ],
+        "emails": [
+          "hello@bloomhairspa.example",
+          "you@example.com"
+        ]
+      }
+    },
+    {
+      "id": "beauty-002",
+      "name": "Fade Barbershop",
+      "category": "beauty",
+      "niche": [
+        "barber",
+        "barbershop",
+        "grooming",
+        "haircut",
+        "mens salon"
+      ],
+      "style": [
+        "vintage-modern",
+        "bold",
+        "editorial"
+      ],
+      "path": "templates/preview/library/beauty/beauty-002",
+      "pages": [
+        "about.html",
+        "barbers.html",
+        "book.html",
+        "contact.html",
+        "index.html",
+        "locations.html",
+        "services.html",
+        "shop.html"
+      ],
+      "sections": [
+        "hero",
+        "services",
+        "barbers",
+        "booking",
+        "locations",
+        "footer"
+      ],
+      "features": [
+        "live-wait-times",
+        "chair-booking",
+        "multi-page"
+      ],
+      "conversion": "chair-booking",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/beauty-002-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/beauty-002-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Fade Bros. Barber Co.",
+          "Fade Bros."
+        ],
+        "phones": [
+          "(773) 555-0142",
+          "(312) 555-0187"
+        ],
+        "emails": [
+          "you@example.com"
+        ]
+      }
+    },
+    {
+      "id": "real-estate-001",
+      "name": "Harbor & Hill Realty",
+      "category": "real-estate",
+      "niche": [
+        "real estate",
+        "realtor",
+        "estate agent",
+        "property",
+        "lettings",
+        "realty",
+        "broker"
+      ],
+      "style": [
+        "upscale",
+        "editorial",
+        "clean"
+      ],
+      "path": "templates/preview/library/real-estate/real-estate-001",
+      "pages": [
+        "about.html",
+        "agents.html",
+        "contact.html",
+        "index.html",
+        "listings.html",
+        "property.html",
+        "sell.html"
+      ],
+      "sections": [
+        "hero",
+        "featured-listings",
+        "agents",
+        "mortgage-calc",
+        "sell",
+        "footer"
+      ],
+      "features": [
+        "searchable-listings",
+        "mortgage-calculator",
+        "agent-directory",
+        "multi-page"
+      ],
+      "conversion": "property-viewing-and-valuation",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/real-estate-001-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/real-estate-001-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Harbor &amp; Hill Realty",
+          "Harbor & Hill Realty",
+          "Harbor &amp; Hill",
+          "Harbor & Hill"
+        ],
+        "phones": [
+          "(207) 555-0156"
+        ],
+        "emails": [
+          "you@example.com"
+        ]
+      }
+    },
+    {
+      "id": "real-estate-002",
+      "name": "Open House Realtor",
+      "category": "real-estate",
+      "niche": [
+        "realtor",
+        "real estate agent",
+        "property advisor",
+        "home sales"
+      ],
+      "style": [
+        "boutique",
+        "personal",
+        "clean"
+      ],
+      "path": "templates/preview/library/real-estate/real-estate-002",
+      "pages": [
+        "index.html"
+      ],
+      "sections": [
+        "hero",
+        "listings",
+        "about",
+        "contact",
+        "footer"
+      ],
+      "features": [
+        "property-showcase",
+        "contact-form",
+        "bundled-fonts"
+      ],
+      "conversion": "buyer-seller-inquiry",
+      "framework": "HTML5 + CSS3",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/real-estate-002-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/real-estate-002-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "ultimatewebtemplates/free-website-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Taylor Brooks, Realtor",
+          "Taylor Brooks"
+        ],
+        "phones": [
+          "(000) 000-0000"
+        ],
+        "emails": []
+      }
+    },
+    {
+      "id": "automotive-001",
+      "name": "Bellcrank Motor Works",
+      "category": "automotive",
+      "niche": [
+        "auto repair",
+        "mechanic",
+        "garage",
+        "car service",
+        "mot",
+        "tyres",
+        "tires",
+        "automotive",
+        "detailing"
+      ],
+      "style": [
+        "mechanical",
+        "bold",
+        "high-contrast"
+      ],
+      "path": "templates/preview/library/automotive/automotive-001",
+      "pages": [
+        "about.html",
+        "book.html",
+        "contact.html",
+        "faq.html",
+        "index.html",
+        "inspection.html",
+        "prices.html",
+        "reviews.html",
+        "services.html"
+      ],
+      "sections": [
+        "topbar",
+        "hero",
+        "services",
+        "prices",
+        "inspection",
+        "reviews",
+        "footer"
+      ],
+      "features": [
+        "price-checker",
+        "inspection-booking",
+        "tap-to-call",
+        "multi-page"
+      ],
+      "conversion": "service-booking",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/automotive-001-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/automotive-001-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Bellcrank Motor Works",
+          "Bellcrank"
+        ],
+        "phones": [
+          "(603) 555-0164"
+        ],
+        "emails": [
+          "workshop@bellcrank.example"
+        ]
+      }
+    },
+    {
+      "id": "fitness-001",
+      "name": "Keel Athletic Club",
+      "category": "fitness",
+      "niche": [
+        "gym",
+        "fitness",
+        "crossfit",
+        "boxing",
+        "athletic club",
+        "personal trainer",
+        "martial arts"
+      ],
+      "style": [
+        "bold",
+        "dark",
+        "energetic"
+      ],
+      "path": "templates/preview/library/fitness/fitness-001",
+      "pages": [
+        "class.html",
+        "classes.html",
+        "contact.html",
+        "index.html",
+        "membership.html",
+        "trainer.html",
+        "trainers.html",
+        "trial.html"
+      ],
+      "sections": [
+        "hero",
+        "classes",
+        "schedule",
+        "trainers",
+        "membership",
+        "trial",
+        "footer"
+      ],
+      "features": [
+        "bookable-class-schedule",
+        "free-trial-flow",
+        "trainer-profiles",
+        "multi-page"
+      ],
+      "conversion": "free-trial-signup",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/fitness-001-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/fitness-001-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Keel Athletic Club",
+          "Keel Harbor",
+          "Keel Northgate",
+          "Keel"
+        ],
+        "phones": [],
+        "emails": [
+          "you@example.com"
+        ]
+      }
+    },
+    {
+      "id": "fitness-002",
+      "name": "Studio Fit Conditioning",
+      "category": "fitness",
+      "niche": [
+        "pilates",
+        "yoga",
+        "fitness studio",
+        "personal training",
+        "conditioning",
+        "wellness"
+      ],
+      "style": [
+        "bright",
+        "clean",
+        "modern"
+      ],
+      "path": "templates/preview/library/fitness/fitness-002",
+      "pages": [
+        "index.html"
+      ],
+      "sections": [
+        "hero",
+        "programs",
+        "coaches",
+        "pricing",
+        "contact",
+        "footer"
+      ],
+      "features": [
+        "class-overview",
+        "membership-tiers",
+        "bundled-fonts"
+      ],
+      "conversion": "trial-class-booking",
+      "framework": "HTML5 + CSS3 + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/fitness-002-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/fitness-002-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "ultimatewebtemplates/free-website-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Studio Fit"
+        ],
+        "phones": [
+          "(000) 000-0000"
+        ],
+        "emails": []
+      }
+    },
+    {
+      "id": "legal-001",
+      "name": "Counsel Law Practice",
+      "category": "legal-accounting",
+      "niche": [
+        "lawyer",
+        "law firm",
+        "attorney",
+        "solicitor",
+        "legal",
+        "notary",
+        "conveyancing"
+      ],
+      "style": [
+        "refined",
+        "authoritative",
+        "trustworthy",
+        "editorial"
+      ],
+      "path": "templates/preview/library/legal-accounting/legal-001",
+      "pages": [
+        "article.html",
+        "attorney.html",
+        "attorneys.html",
+        "contact.html",
+        "index.html",
+        "insights.html",
+        "practice-area.html",
+        "practice-areas.html",
+        "results.html"
+      ],
+      "sections": [
+        "hero",
+        "practice-areas",
+        "attorneys",
+        "results",
+        "insights",
+        "contact",
+        "footer"
+      ],
+      "features": [
+        "practice-area-pages",
+        "consultation-booking",
+        "multi-page"
+      ],
+      "conversion": "consultation-request",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/legal-001-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/legal-001-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Hartwell &amp; Sloane",
+          "Hartwell & Sloane"
+        ],
+        "phones": [
+          "(617) 555-0142",
+          "(860) 555-0187",
+          "(401) 555-0119"
+        ],
+        "emails": []
+      }
+    },
+    {
+      "id": "accounting-001",
+      "name": "Accrue Accounting & Tax",
+      "category": "legal-accounting",
+      "niche": [
+        "accountant",
+        "accounting",
+        "cpa",
+        "tax",
+        "bookkeeping",
+        "financial advisor",
+        "audit"
+      ],
+      "style": [
+        "editorial",
+        "warm",
+        "trustworthy"
+      ],
+      "path": "templates/preview/library/legal-accounting/accounting-001",
+      "pages": [
+        "article.html",
+        "contact.html",
+        "deadlines.html",
+        "index.html",
+        "insights.html",
+        "pricing.html",
+        "service.html",
+        "services.html",
+        "team.html"
+      ],
+      "sections": [
+        "hero",
+        "services",
+        "fee-estimator",
+        "deadlines",
+        "team",
+        "contact",
+        "footer"
+      ],
+      "features": [
+        "fee-estimator",
+        "tax-deadline-calendar",
+        "consultation-booking",
+        "multi-page"
+      ],
+      "conversion": "consultation-booking",
+      "framework": "HTML5 + Tailwind CSS + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/accounting-001-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/accounting-001-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "empeeryal/freeframe-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Fernley Whitcomb CPAs",
+          "Fernley Whitcomb"
+        ],
+        "phones": [
+          "(423) 555-0138"
+        ],
+        "emails": [
+          "hello@fernleywhitcomb.example"
+        ]
+      }
+    },
+    {
+      "id": "services-001",
+      "name": "Sterling Local Advisory",
+      "category": "services",
+      "niche": [
+        "consultant",
+        "professional services",
+        "agency",
+        "cleaning",
+        "pest control",
+        "locksmith",
+        "general"
+      ],
+      "style": [
+        "classic",
+        "clean",
+        "trustworthy"
+      ],
+      "path": "templates/preview/library/services/services-001",
+      "pages": [
+        "index.html"
+      ],
+      "sections": [
+        "hero",
+        "services",
+        "about",
+        "testimonials",
+        "contact",
+        "footer"
+      ],
+      "features": [
+        "tap-to-call",
+        "contact-form",
+        "bundled-fonts"
+      ],
+      "conversion": "call-and-inquiry",
+      "framework": "HTML5 + CSS3 + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/services-001-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/services-001-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "ultimatewebtemplates/free-website-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Sterling and Hart",
+          "Sterling & Hart"
+        ],
+        "phones": [
+          "(000) 000-0000"
+        ],
+        "emails": []
+      }
+    },
+    {
+      "id": "services-002",
+      "name": "Northwind Professional Services",
+      "category": "services",
+      "niche": [
+        "advisory",
+        "consultant",
+        "business services",
+        "it services",
+        "agency",
+        "photographer",
+        "veterinarian"
+      ],
+      "style": [
+        "modern",
+        "crisp",
+        "minimal"
+      ],
+      "path": "templates/preview/library/services/services-002",
+      "pages": [
+        "index.html"
+      ],
+      "sections": [
+        "hero",
+        "services",
+        "approach",
+        "contact",
+        "footer"
+      ],
+      "features": [
+        "contact-form",
+        "service-cards",
+        "bundled-fonts"
+      ],
+      "conversion": "consultation-request",
+      "framework": "HTML5 + CSS3 + Vanilla JS",
+      "screenshots": {
+        "desktop": "templates/preview/registry/thumbs/services-002-desktop.webp",
+        "mobile": "templates/preview/registry/thumbs/services-002-mobile.webp"
+      },
+      "license": "MIT",
+      "sourceRepo": "ultimatewebtemplates/free-website-templates",
+      "requiredFields": [
+        "businessName",
+        "city",
+        "phoneDisplay",
+        "phoneHref"
+      ],
+      "demoTokens": {
+        "brands": [
+          "Northwind Advisory",
+          "Northwind"
+        ],
+        "phones": [],
+        "emails": [
+          "hello@example.com"
+        ]
+      }
+    }
+  ]
+}

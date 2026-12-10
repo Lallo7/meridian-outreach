@@ -1,0 +1,25 @@
+/* Brightline by Ultimate Web Templates. MIT license (see LICENSE.txt). Change --brand below to your color. */
+:root{--brand:#ffcc1a;--on-brand:#0b1b3a;--ink:#0b1b3a;--text:#33415c;--bg:#ffffff;--blue:#1846c7;--line:#e3e8f2;--radius:12px;--sans:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--display:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;font:17px/1.6 var(--sans);color:var(--text);background:var(--bg)}
+img,svg{max-width:100%;display:block}a{color:inherit}h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0 0 .4em;color:var(--ink)}p{margin:0 0 1em}
+.wrap{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:22px!important;padding-right:22px!important}.btn,.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:var(--radius);font-weight:700;text-decoration:none;border:2px solid var(--brand);background:var(--brand);color:var(--on-brand);cursor:pointer;font-size:1rem}
+.btn-ghost{background:transparent;color:var(--ink);border-color:currentColor}.btn:hover{filter:brightness(1.08)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+section{padding:80px 0}.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin:0 0 .6em}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0}.brand{font:800 1.3rem var(--display);text-decoration:none;color:var(--ink)}.links{display:flex;gap:24px;align-items:center}.links a{text-decoration:none;font-weight:600}
+footer{padding:40px 0;font-size:.9rem}@media (max-width:760px){section{padding:56px 0}.links a:not(.btn){display:none}}
+
+h1,h2,h3{font-weight:900;letter-spacing:-.02em}
+.top{background:var(--ink);color:#c8d3ea;font-size:.88rem;padding:8px 0}.top .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero{background:linear-gradient(135deg,#1846c7,#0b1b3a);color:#fff;padding:70px 0 90px;position:relative;overflow:hidden}
+.hero h1{color:#fff;font-size:clamp(2.4rem,5.5vw,4.2rem);max-width:12em}.hero p{color:#d6e0ff;font-size:1.2rem;max-width:32em}
+.hero .phone{display:inline-block;font:900 clamp(1.6rem,3.4vw,2.4rem) var(--sans);color:var(--brand);text-decoration:none;margin:10px 0 18px}
+.checks{display:flex;gap:18px;flex-wrap:wrap;list-style:none;padding:0;margin:18px 0 0;color:#fff;font-weight:700}.checks li:before{content:"\2713";color:var(--brand);margin-right:6px}
+.hero svg{position:absolute;right:-40px;bottom:-30px;width:420px;opacity:.95}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.svc{border:2px solid var(--line);border-radius:16px;padding:24px}.svc:hover{border-color:var(--blue)}
+.svc .ic{width:48px;height:48px;border-radius:12px;background:#eef3ff;display:grid;place-items:center;margin-bottom:14px}.svc .from{font-weight:800;color:var(--blue)}
+.area{background:#f5f8ff}.towns{columns:3;list-style:none;padding:0}.towns li{padding:6px 0;font-weight:600}.towns li:before{content:"\25CF ";color:var(--blue)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.rev{background:#fffbea;border-radius:16px;padding:22px;border:1px dashed #e8d48a}
+.quote{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}form{display:grid;gap:12px;background:#f5f8ff;padding:26px;border-radius:18px}label{font-weight:700;font-size:.9rem}
+input,select,textarea{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font:inherit}
+.callbar{display:none}footer{background:var(--ink);color:#aab6d3}
+@media (max-width:820px){.services,.reviews,.quote{grid-template-columns:1fr}.towns{columns:2}.hero svg{display:none}.callbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--brand);padding:10px;gap:10px;z-index:9}.callbar a{flex:1;justify-content:center}body{padding-bottom:70px}}

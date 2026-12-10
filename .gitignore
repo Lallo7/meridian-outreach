@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+data/*.db
+data/*.db-*
+data/screenshots/
+data/qa-verification/
+outbox/
+runs/
+.env
+.netlify/
+credentials.json
+token.json
+*.log

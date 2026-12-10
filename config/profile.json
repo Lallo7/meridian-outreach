@@ -1,0 +1,11 @@
+{
+  "senderName": "Lallo",
+  "businessName": "Lallo Web Studio",
+  "senderEmail": "hello@lalloweb.example",
+  "bookingUrl": "https://cal.com/lallo/10min",
+  "proofBaseUrl": "https://lallo-proofs.netlify.app",
+  "ttsVoice": "bm_george",
+  "mentionPrice": false,
+  "optOutLine": "Not interested? Reply 'no' and I won't contact you again.",
+  "followUpDays": [3, 7]
+}

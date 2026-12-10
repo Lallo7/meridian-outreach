@@ -1,0 +1,17 @@
+/* Northwind by Ultimate Web Templates. MIT license (see LICENSE.txt). Change --brand below to your color. */
+:root{--brand:#1c2f4a;--on-brand:#fff;--ink:#1c2f4a;--text:#4a5566;--bg:#f7f3ec;--sand:#efe7da;--gold:#b08a4a;--line:#ddd3c3;--radius:4px;--sans:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--display:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;font:17px/1.6 var(--sans);color:var(--text);background:var(--bg)}
+img,svg{max-width:100%;display:block}a{color:inherit}h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0 0 .4em;color:var(--ink)}p{margin:0 0 1em}
+.wrap{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:22px!important;padding-right:22px!important}.btn,.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:var(--radius);font-weight:700;text-decoration:none;border:2px solid var(--brand);background:var(--brand);color:var(--on-brand);cursor:pointer;font-size:1rem}
+.btn-ghost{background:transparent;color:var(--ink);border-color:currentColor}.btn:hover{filter:brightness(1.08)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+section{padding:80px 0}.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin:0 0 .6em}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0}.brand{font:800 1.3rem var(--display);text-decoration:none;color:var(--ink)}.links{display:flex;gap:24px;align-items:center}.links a{text-decoration:none;font-weight:600}
+footer{padding:40px 0;font-size:.9rem}@media (max-width:760px){section{padding:56px 0}.links a:not(.btn){display:none}}
+
+h1,h2,h3{font-weight:500}.hero{padding:70px 0 80px;border-bottom:1px solid var(--line)}.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);max-width:14em;line-height:1.05}.hero h1 i{color:var(--gold)}.hero p{font-size:1.2rem;max-width:34em}
+.eyebrow{color:var(--gold)}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}.svc{padding:30px;border-right:1px solid var(--line)}.svc:last-child{border-right:0}.svc h3{font-size:1.5rem}.svc ul{padding-left:1.1em}.svc .p{font-weight:700;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}.st{border-top:2px solid var(--ink);padding-top:16px}.st:before{counter-increment:s;content:"0" counter(s);font:500 2rem var(--display);color:var(--gold)}
+.creds{display:flex;flex-wrap:wrap;gap:12px}.creds span{border:1px solid var(--line);padding:10px 16px;background:#fff}
+.case{background:var(--ink);color:#c9d3e2;padding:50px;display:grid;grid-template-columns:1fr 1fr;gap:40px}.case h2,.case b{color:#fff}.case .n{font:500 3rem var(--display);color:#e7c88f}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.slot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.slot a{border:1px solid var(--line);background:#fff;padding:12px;text-align:center;text-decoration:none;font-weight:600}.slot a:hover{border-color:var(--ink)}
+footer{border-top:1px solid var(--line)}@media (max-width:820px){.cols,.steps,.case,.book{grid-template-columns:1fr}.svc{border-right:0;border-bottom:1px solid var(--line)}}
