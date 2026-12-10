@@ -52,10 +52,10 @@ program
 
 program
   .command("prospect")
-  .description("Run a full 100% local prospecting batch (Maps -> Audit -> Proofs -> Local AI Drafts)")
+  .description("Run a full local prospecting batch (Maps -> Audit -> Proofs -> Local AI Drafts)")
   .requiredOption("-n, --niche <niche>", "Target niche (e.g. plumber, dentist, roofer)")
-  .requiredOption("-c, --city <city>", "Target small city (e.g. Bath, Guildford, Asheville)")
-  .requiredOption("--country <country>", "Target country (e.g. UK, USA, UAE, Qatar)")
+  .requiredOption("-c, --city <city>", "Target city or town anywhere worldwide (e.g. Bath, Asheville, Tokyo)")
+  .requiredOption("--country <country>", "Target country (e.g. UK, USA, France, UAE, Japan)")
   .option("-l, --limit <n>", "Max Maps listings to browse (1-40)", "15")
   .option("--no-ai", "Disable local Ollama AI personalization (use fast deterministic templates)")
   .option("--model <model>", "Ollama model name (e.g. qwen2.5:1.5b or qwen2.5:7b)")
